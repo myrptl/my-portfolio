@@ -1,16 +1,24 @@
 /* Self-hosted variable fonts (OFL). Files live in public/fonts and are preloaded from constants/fonts.js. */
 @font-face {
-  font-family: "JetBrains Mono";
-  src: url("/fonts/jetbrains-mono-var.woff2") format("woff2");
-  font-weight: 100 800;
+  font-family: "Cinzel";
+  src: url("/fonts/cinzel-var.woff2") format("woff2");
+  font-weight: 400 900;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: "Space Grotesk";
-  src: url("/fonts/space-grotesk-var.woff2") format("woff2");
-  font-weight: 300 700;
+  font-family: "EB Garamond";
+  src: url("/fonts/eb-garamond-var.woff2") format("woff2");
+  font-weight: 400 800;
   font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "EB Garamond";
+  src: url("/fonts/eb-garamond-italic-var.woff2") format("woff2");
+  font-weight: 400 800;
+  font-style: italic;
   font-display: swap;
 }

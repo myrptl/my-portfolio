@@ -1,19 +1,21 @@
+import { Utility } from "@/constants";
+import { copy } from "@/data";
 import { cx } from "@/utils";
 import Icon from "./Icon";
-import Prompt from "./Prompt";
 import styles from "./SectionHeading.module.css";
 
+/** "Chapter II", a themed kicker, then the plain title with a gold flourish beneath. */
 export default function SectionHeading({ id, meta, className }) {
   return (
     <header className={cx(styles.heading, className)}>
-      <Prompt command={meta.command} />
+      <p className={cx(Utility.meta, styles.chapter)}>
+        <Icon name={meta.icon} className={styles.icon} />
+        {copy.chapter(meta.chapter)}
+      </p>
       <h2 id={id} className={styles.title}>
-        <span className={styles.number}>
-          <Icon name={meta.icon} />
-          {meta.number}
-        </span>
         {meta.title}
       </h2>
+      <p className={styles.kicker}>{meta.kicker}</p>
     </header>
   );
 }

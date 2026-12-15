@@ -6,28 +6,25 @@
   margin-bottom: var(--space-6);
 }
 
-.number {
-  font-size: var(--text-sm);
-  color: var(--color-accent);
-}
-
 .name {
   font-size: var(--text-3xl);
   font-weight: var(--weight-bold);
   line-height: var(--leading-display);
-  letter-spacing: var(--tracking-display);
-  transition: color var(--duration-base) var(--ease-out);
+  color: var(--color-display);
+  transition: letter-spacing var(--duration-slow) var(--ease-out);
 }
 
-article:hover .name {
-  color: var(--color-accent);
+@media (--hover) and (--motion-ok) {
+  article:hover .name {
+    letter-spacing: var(--tracking-label);
+  }
 }
 
 .byline {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-2) var(--space-5);
-  font-size: var(--text-sm);
+  font-style: italic;
   color: var(--color-muted);
 }
 
@@ -52,21 +49,17 @@ article:hover .name {
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
-  font-family: var(--font-mono);
-  font-size: var(--text-sm);
-  font-weight: var(--weight-regular);
-  letter-spacing: var(--tracking-label);
-  color: var(--color-muted);
 }
 
-.hash {
-  color: var(--color-accent);
+.labelIcon {
+  color: var(--color-gold);
 }
 
 .text {
   max-width: var(--measure);
 }
 
+/* The outcome is set like an illuminated note in the margin. */
 .outcome {
   padding: var(--space-4) var(--space-5);
   border-inline-start: var(--border-accent);

@@ -1,15 +1,16 @@
 @import "@/styles/breakpoints.css";
 
 .intro {
-  --status-lines: 2em;
+  --quill-lines: 2;
 
   position: relative;
   overflow: hidden;
 }
 
 .inner {
-  padding-top: var(--space-8);
-  padding-bottom: var(--space-6);
+  position: relative;
+  z-index: var(--z-content);
+  padding-block: var(--space-8) var(--section-space);
 }
 
 .main {
@@ -21,7 +22,14 @@
 
 .side {
   grid-column: var(--grid-full);
-  align-self: end;
+  align-self: start;
+}
+
+.kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-accent);
 }
 
 .name {
@@ -29,22 +37,18 @@
   font-weight: var(--weight-bold);
   line-height: var(--leading-display);
   letter-spacing: var(--tracking-display);
+  color: var(--color-display);
 }
 
 .nameLine {
   display: block;
 }
 
-/* The family name is outlined in the accent, like a selected line in an editor. */
+/* The family name is set smaller and indented, like the second line of a title page. */
 .family {
-  color: transparent;
-  -webkit-text-stroke: var(--text-stroke) var(--color-accent);
-}
-
-@supports not (-webkit-text-stroke: 1px black) {
-  .family {
-    color: var(--color-accent);
-  }
+  padding-inline-start: var(--indent-name);
+  font-weight: var(--weight-regular);
+  color: var(--color-ink);
 }
 
 .role {
@@ -52,39 +56,62 @@
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-2);
-  color: var(--color-ink);
-}
-
-.at {
-  color: var(--color-accent);
+  font-size: var(--text-lg);
 }
 
 .divider {
   width: var(--space-4);
 }
 
-/* Reserve room for the longest typed line so typing never shifts the layout. */
-.status {
-  min-height: calc(var(--leading-body) * var(--status-lines));
+/* Reserve room for the longest line so writing never shifts the layout. */
+.quill {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  min-height: calc(var(--leading-body) * var(--quill-lines) * 1em);
+  font-style: italic;
+  font-size: var(--text-lg);
   color: var(--color-accent);
 }
 
-.statusPrefix {
+.quillIcon {
+  align-self: center;
+  color: var(--color-gold);
+}
+
+.letter {
+  display: grid;
+  gap: var(--space-4);
+  max-width: var(--measure);
+  margin-top: var(--space-4);
+  padding-inline-start: var(--space-5);
+  border-inline-start: var(--border-gold);
   color: var(--color-muted);
+}
+
+.salutation {
+  font-style: italic;
+  font-size: var(--text-lg);
+  color: var(--color-ink);
 }
 
 .positioning {
   font-family: var(--font-display);
   font-size: var(--text-xl);
   line-height: var(--leading-snug);
-  max-width: var(--measure);
+  color: var(--color-ink);
 }
 
-.about {
+.signOff {
   display: grid;
-  gap: var(--space-4);
-  max-width: var(--measure);
-  color: var(--color-muted);
+  font-style: italic;
+}
+
+.signature {
+  font-family: var(--font-display);
+  font-style: normal;
+  font-size: var(--text-lg);
+  color: var(--color-ink);
 }
 
 .links {
@@ -93,29 +120,40 @@
   gap: var(--space-2) var(--space-6);
 }
 
-.readout {
+.registration {
   display: grid;
-  gap: var(--space-2);
-  font-size: var(--text-sm);
+  gap: var(--space-3);
 }
 
-.readoutRow {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
+.row {
+  display: grid;
+  gap: var(--space-1);
+  padding-bottom: var(--space-3);
+  border-bottom: var(--border);
 }
 
-.readoutKey {
-  color: var(--color-accent);
+.rowLabel {
+  font-family: var(--font-display);
+  font-size: var(--text-label);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--color-muted);
 }
 
-.readoutValue {
+.rowValue {
+  font-size: var(--text-lg);
   color: var(--color-ink);
 }
 
+.seal {
+  margin-top: var(--space-5);
+  margin-inline-start: auto;
+}
+
 @media (--bp-md) {
-  .status {
-    --status-lines: 1em;
+  .intro {
+    --quill-lines: 1;
   }
 }
 
@@ -126,5 +164,6 @@
 
   .side {
     grid-column: var(--grid-hero-side);
+    padding-top: var(--space-9);
   }
 }

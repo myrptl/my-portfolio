@@ -1,12 +1,12 @@
 import { IconName } from "../constants/icons.js";
 
-/** `key` is the YAML-style key shown in the skills file. */
+/** `discipline` is the themed name shown beside the plain title. */
 export const skills = Object.freeze([
   {
     id: "frontend",
-    key: "frontend",
+    discipline: "Charms",
     title: "Frontend architecture",
-    icon: IconName.Code,
+    icon: IconName.Wand,
     items: [
       "React.js",
       "Redux",
@@ -20,7 +20,7 @@ export const skills = Object.freeze([
   },
   {
     id: "cloud",
-    key: "cloud",
+    discipline: "Apparition",
     title: "Cloud and full-stack",
     icon: IconName.Cloud,
     items: [
@@ -35,9 +35,9 @@ export const skills = Object.freeze([
   },
   {
     id: "ai-tools",
-    key: "ai_and_tooling",
+    discipline: "Divination",
     title: "AI and tooling",
-    icon: IconName.Cpu,
+    icon: IconName.CrystalBall,
     items: [
       "AWS Kiro (agentic engineering)",
       "Spec-driven development",
@@ -51,7 +51,7 @@ export const skills = Object.freeze([
   },
   {
     id: "performance-security",
-    key: "performance_security",
+    discipline: "Defence against the dark arts",
     title: "Performance and security",
     icon: IconName.Shield,
     items: [

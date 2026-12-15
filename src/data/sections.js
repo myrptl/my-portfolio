@@ -1,41 +1,51 @@
 import { IconName } from "../constants/icons.js";
 import { SectionId } from "../constants/sections.js";
 
-/** `command` is the shell line printed above each section title. */
+/**
+ * `chapter` is the roman numeral, `kicker` the themed line above the title,
+ * `label` the short nav name. Titles stay plain so the page is clear to anyone.
+ */
 export const sections = Object.freeze({
   [SectionId.Work]: {
-    number: "01",
-    label: "work",
+    chapter: "I",
+    label: "Work",
+    kicker: "Charms & contraptions",
     title: "What I have built",
-    command: "ls ~/projects",
-    icon: IconName.Folder,
+    icon: IconName.Wand,
   },
   [SectionId.Experience]: {
-    number: "02",
-    label: "experience",
+    chapter: "II",
+    label: "Experience",
+    kicker: "The records of service",
     title: "Where I have worked",
-    command: "cat experience.log",
-    icon: IconName.Briefcase,
+    icon: IconName.Castle,
   },
   [SectionId.Skills]: {
-    number: "03",
-    label: "skills",
+    chapter: "III",
+    label: "Skills",
+    kicker: "The spellbook",
     title: "What I work with",
-    command: "cat skills.yml",
-    icon: IconName.Layers,
+    icon: IconName.Book,
   },
   [SectionId.Education]: {
-    number: "04",
-    label: "education",
+    chapter: "IV",
+    label: "Education",
+    kicker: "Schooling & examinations",
     title: "Education",
-    command: "cat education.txt",
     icon: IconName.Graduation,
   },
+  [SectionId.Hobbies]: {
+    chapter: "V",
+    label: "Off duty",
+    kicker: "Beyond the castle walls",
+    title: "When I am not coding",
+    icon: IconName.Map,
+  },
   [SectionId.Contact]: {
-    number: "05",
-    label: "contact",
+    chapter: "VI",
+    label: "Contact",
+    kicker: "Owl post",
     title: "Get in touch",
-    command: "./contact.sh",
-    icon: IconName.Mail,
+    icon: IconName.Owl,
   },
 });

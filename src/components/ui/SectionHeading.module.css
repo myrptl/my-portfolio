@@ -2,28 +2,54 @@
 
 .heading {
   display: grid;
-  gap: var(--space-4);
+  gap: var(--space-3);
   align-content: start;
 }
 
-.title {
-  display: grid;
-  gap: var(--space-2);
-  font-size: var(--text-3xl);
-  font-weight: var(--weight-bold);
-  line-height: var(--leading-display);
-  letter-spacing: var(--tracking-display);
-}
-
-.number {
+.chapter {
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
-  font-family: var(--font-mono);
-  font-size: var(--text-sm);
-  font-weight: var(--weight-regular);
-  letter-spacing: var(--tracking-label);
   color: var(--color-accent);
+}
+
+.icon {
+  color: var(--color-gold);
+}
+
+.title {
+  font-size: var(--text-3xl);
+  line-height: var(--leading-tight);
+  color: var(--color-ink);
+}
+
+/* Italic kicker with a gold rule and diamond, like a chapter ornament. */
+.kicker {
+  position: relative;
+  padding-top: var(--space-3);
+  font-style: italic;
+  font-size: var(--text-lg);
+  color: var(--color-muted);
+}
+
+.kicker::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--space-8);
+  border-top: var(--border-gold);
+}
+
+.kicker::after {
+  content: "";
+  position: absolute;
+  top: calc(var(--marker-size) / -2);
+  left: calc(var(--space-8) / 2 - var(--marker-size) / 2);
+  width: var(--marker-size);
+  height: var(--marker-size);
+  background-color: var(--color-gold);
+  transform: rotate(45deg);
 }
 
 @media (--bp-lg) {

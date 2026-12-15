@@ -8,9 +8,14 @@
   padding-inline-start: var(--space-5);
 }
 
+/* A small gold diamond in place of a bullet. */
 .item::before {
-  content: ">";
+  content: "";
   position: absolute;
-  left: 0;
-  color: var(--color-accent);
+  top: var(--marker-offset);
+  left: var(--space-1);
+  width: var(--marker-size);
+  height: var(--marker-size);
+  background-color: var(--color-gold);
+  transform: rotate(45deg);
 }

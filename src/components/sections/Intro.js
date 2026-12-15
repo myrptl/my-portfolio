@@ -1,48 +1,51 @@
 import Container from "@/components/ui/Container";
+import Folio from "@/components/ui/Folio";
 import Icon from "@/components/ui/Icon";
-import Prompt from "@/components/ui/Prompt";
+import Seal from "@/components/ui/Seal";
 import TextLink from "@/components/ui/TextLink";
-import Window from "@/components/ui/Window";
 import { IconName, SectionId, TYPEWRITER, Utility } from "@/constants";
 import { activeSocials, copy, profile } from "@/data";
 import { useMotionEnabled, useTypewriter } from "@/hooks";
 import { cx } from "@/utils";
-import WaveField from "./WaveField";
+import SparkleField from "./SparkleField";
 import styles from "./Intro.module.css";
 
 const NAME_ID = `${SectionId.Intro}-name`;
 
-function StatusLine() {
+function QuillLine() {
   const motionEnabled = useMotionEnabled();
-  const line = useTypewriter(profile.statusLines, TYPEWRITER, motionEnabled);
+  const text = useTypewriter(profile.quillLines, TYPEWRITER, motionEnabled);
 
   // Decorative: the same facts are written out in full further down the page.
   return (
-    <p className={styles.status} aria-hidden="true">
-      <span className={styles.statusPrefix}>{copy.intro.statusPrefix}</span>{" "}
-      {line}
+    <p className={styles.quill} aria-hidden="true">
+      <Icon name={IconName.Quill} className={styles.quillIcon} />
+      <span>{text}</span>
       <span className={Utility.caret} />
     </p>
   );
 }
 
-function Readout() {
+function Registration() {
   return (
-    <Window
+    <Folio
       as="aside"
-      title={copy.intro.readoutFile}
-      icon={IconName.File}
-      aria-label={copy.intro.readoutLabel}
+      title={copy.intro.registrationTitle}
+      icon={IconName.Scroll}
+      aria-label={copy.intro.registrationLabel}
     >
-      <dl className={styles.readout}>
-        {profile.readout.map((row) => (
-          <div key={row.key} className={styles.readoutRow}>
-            <dt className={styles.readoutKey}>&quot;{row.key}&quot;:</dt>
-            <dd className={styles.readoutValue}>&quot;{row.value}&quot;</dd>
+      <dl className={styles.registration}>
+        {profile.registration.map((row) => (
+          <div key={row.label} className={styles.row}>
+            <dt className={styles.rowLabel}>{row.label}</dt>
+            <dd className={styles.rowValue}>{row.value}</dd>
           </div>
         ))}
       </dl>
-    </Window>
+      <Seal size="lg" className={styles.seal}>
+        {profile.initials}
+      </Seal>
+    </Folio>
   );
 }
 
@@ -53,9 +56,13 @@ export default function Intro() {
       className={styles.intro}
       aria-labelledby={NAME_ID}
     >
+      <SparkleField />
       <Container className={cx(Utility.grid, styles.inner)}>
         <div className={styles.main}>
-          <Prompt command={copy.intro.command} />
+          <p className={cx(Utility.meta, styles.kicker)}>
+            <Icon name={IconName.Star} />
+            {copy.intro.kicker}
+          </p>
           <h1 id={NAME_ID} className={styles.name}>
             <span className={styles.nameLine}>{profile.givenName}</span>
             <span className={cx(styles.nameLine, styles.family)}>
@@ -63,20 +70,26 @@ export default function Intro() {
             </span>
           </h1>
           <p className={styles.role}>
-            <Icon name={IconName.User} />
-            {profile.role} <span className={styles.at}>@</span>{" "}
-            {profile.company}
+            <Icon name={IconName.Castle} />
+            {profile.role}, {profile.company}
             <span className={styles.divider} aria-hidden="true" />
             <Icon name={IconName.MapPin} />
             {profile.location}
           </p>
-          <StatusLine />
-          <p className={styles.positioning}>{profile.positioning}</p>
-          <div className={styles.about}>
+          <QuillLine />
+
+          <div className={styles.letter}>
+            <p className={styles.salutation}>{copy.intro.salutation}</p>
+            <p className={styles.positioning}>{profile.positioning}</p>
             {profile.about.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}
+            <p className={styles.signOff}>
+              {copy.intro.signOff}
+              <span className={styles.signature}>{profile.name}</span>
+            </p>
           </div>
+
           <ul className={styles.links} aria-label={copy.intro.linksLabel}>
             {activeSocials.map((social) => (
               <li key={social.id}>
@@ -92,10 +105,9 @@ export default function Intro() {
           </ul>
         </div>
         <div className={styles.side}>
-          <Readout />
+          <Registration />
         </div>
       </Container>
-      <WaveField />
     </section>
   );
 }

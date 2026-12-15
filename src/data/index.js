@@ -1,6 +1,7 @@
 export * from "./copy";
 export * from "./education";
 export * from "./experience";
+export * from "./hobbies";
 export * from "./profile";
 export * from "./projects";
 export * from "./sections";

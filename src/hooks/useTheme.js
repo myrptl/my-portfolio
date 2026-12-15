@@ -28,11 +28,15 @@ const getTheme = () => root().getAttribute(THEME_ATTRIBUTE) ?? DEFAULT_THEME;
 export function useTheme() {
   const theme = useSyncExternalStore(subscribe, getTheme);
 
-  const toggleTheme = useCallback(() => {
-    const next = getTheme() === Theme.Dark ? Theme.Light : Theme.Dark;
+  const setTheme = useCallback((next) => {
     writeStorage(THEME_STORAGE_KEY, next);
     root().setAttribute(THEME_ATTRIBUTE, next);
   }, []);
 
-  return { theme, toggleTheme };
+  const toggleTheme = useCallback(
+    () => setTheme(getTheme() === Theme.Dark ? Theme.Light : Theme.Dark),
+    [setTheme],
+  );
+
+  return { theme, setTheme, toggleTheme };
 }

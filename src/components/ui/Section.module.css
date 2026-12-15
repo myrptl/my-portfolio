@@ -6,7 +6,7 @@
 
 .heading {
   grid-column: var(--grid-full);
-  margin-bottom: var(--space-5);
+  margin-bottom: var(--space-6);
 }
 
 .body {

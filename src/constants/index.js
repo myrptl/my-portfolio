@@ -5,5 +5,5 @@ export * from "./icons";
 export * from "./links";
 export * from "./sections";
 export * from "./seo";
-export * from "./terminal";
+export * from "./spells";
 export * from "./theme";

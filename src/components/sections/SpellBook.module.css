@@ -11,17 +11,17 @@
 .body {
   display: grid;
   gap: var(--space-3);
-  font-size: var(--text-sm);
 }
 
 .log {
   display: grid;
   gap: var(--space-4);
-  max-height: var(--terminal-height);
+  max-height: var(--console-height);
   overflow-y: auto;
 }
 
 .hint {
+  font-style: italic;
   color: var(--color-muted);
 }
 
@@ -30,10 +30,25 @@
   gap: var(--space-1);
 }
 
-.output {
+.cast {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-display);
+  font-weight: var(--weight-semibold);
+  color: var(--color-accent);
+}
+
+.result,
+.fizzle {
   display: grid;
-  white-space: pre-wrap;
+  padding-inline-start: var(--space-6);
   overflow-wrap: anywhere;
+}
+
+.fizzle {
+  font-style: italic;
+  color: var(--color-muted);
 }
 
 .form {
@@ -44,7 +59,11 @@
   border-top: var(--border);
 }
 
-.symbol {
+.form:focus-within {
+  border-top-color: var(--color-accent);
+}
+
+.bolt {
   color: var(--color-accent);
 }
 
@@ -54,14 +73,11 @@
   padding-block: var(--space-1);
   border: none;
   background: transparent;
+  font-family: var(--font-display);
   caret-color: var(--color-accent);
 }
 
+/* The focus ring is drawn on the whole folio (see Folio.module.css :focus-within). */
 .input:focus-visible {
   outline: none;
-}
-
-/* Focus is shown on the whole window (Window lights its border on :focus-within). */
-.form:focus-within {
-  border-top-color: var(--color-accent);
 }

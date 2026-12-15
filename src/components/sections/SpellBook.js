@@ -1,23 +1,23 @@
 import { useEffect, useRef, useState } from "react";
-import Prompt from "@/components/ui/Prompt";
+import Folio from "@/components/ui/Folio";
+import Icon from "@/components/ui/Icon";
 import TextLink from "@/components/ui/TextLink";
-import Window from "@/components/ui/Window";
 import {
   IconName,
-  PROMPT,
-  TERMINAL_HISTORY_LIMIT,
-  TERMINAL_INPUT_ID,
-  TerminalAction,
+  SPELL_HISTORY_LIMIT,
+  SPELL_INPUT_ID,
+  SpellAction,
+  Theme,
   Utility,
 } from "@/constants";
 import { copy } from "@/data";
-import { terminalCommands } from "@/data/terminal";
+import { findSpell } from "@/data/spells";
 import { useTheme } from "@/hooks";
-import styles from "./Terminal.module.css";
+import styles from "./SpellBook.module.css";
 
 const HISTORY_KEYS = { up: "ArrowUp", down: "ArrowDown" };
 
-function OutputLine({ line }) {
+function ResultLine({ line }) {
   if (!line.href) return <p>{line.text}</p>;
   return (
     <p>
@@ -28,13 +28,13 @@ function OutputLine({ line }) {
   );
 }
 
-/** A tiny shell. Commands and their answers come from data/terminal.js. */
-export default function Terminal() {
+/** A small console that answers spells. Spells and their answers come from data/spells.js. */
+export default function SpellBook() {
   const [entries, setEntries] = useState([]);
   const [value, setValue] = useState("");
   const [history, setHistory] = useState([]);
   const [cursor, setCursor] = useState(-1);
-  const { toggleTheme } = useTheme();
+  const { setTheme } = useTheme();
   const logRef = useRef(null);
   const nextId = useRef(0);
 
@@ -43,34 +43,32 @@ export default function Terminal() {
     if (log) log.scrollTop = log.scrollHeight;
   }, [entries]);
 
-  const run = (raw) => {
+  const cast = (raw) => {
     const input = raw.trim();
     if (!input) return;
-    const [name] = input.toLowerCase().split(/\s+/);
-    const command = terminalCommands[name];
+    const spell = findSpell(input);
 
-    setHistory((prev) => [input, ...prev].slice(0, TERMINAL_HISTORY_LIMIT));
+    setHistory((prev) => [input, ...prev].slice(0, SPELL_HISTORY_LIMIT));
     setCursor(-1);
 
-    if (command?.action === TerminalAction.Clear) {
+    if (spell?.action === SpellAction.Clear) {
       setEntries([]);
       return;
     }
-    if (command?.action === TerminalAction.ToggleTheme) toggleTheme();
+    if (spell?.action === SpellAction.Light) setTheme(Theme.Light);
+    if (spell?.action === SpellAction.Dark) setTheme(Theme.Dark);
 
-    const output = command?.run
-      ? command.run()
-      : command
-        ? []
-        : [{ text: copy.terminal.notFound(name) }];
+    const output = spell
+      ? spell.run()
+      : [{ text: copy.spellbook.notFound(input) }];
     nextId.current += 1;
     const id = nextId.current;
-    setEntries((prev) => [...prev, { id, input, output }]);
+    setEntries((prev) => [...prev, { id, input, output, failed: !spell }]);
   };
 
   const onSubmit = (event) => {
     event.preventDefault();
-    run(value);
+    cast(value);
     setValue("");
   };
 
@@ -86,10 +84,10 @@ export default function Terminal() {
 
   return (
     <div className={styles.wrap}>
-      <h3 className={styles.heading}>{copy.terminal.heading}</h3>
-      <Window
-        title={copy.terminal.title}
-        icon={IconName.Terminal}
+      <h3 className={styles.heading}>{copy.spellbook.heading}</h3>
+      <Folio
+        title={copy.spellbook.title}
+        icon={IconName.Wand}
         bodyClassName={styles.body}
       >
         <div
@@ -97,29 +95,30 @@ export default function Terminal() {
           className={styles.log}
           role="log"
           aria-live="polite"
-          aria-label={copy.terminal.logLabel}
+          aria-label={copy.spellbook.logLabel}
         >
-          <p className={styles.hint}>{copy.terminal.hint}</p>
+          <p className={styles.hint}>{copy.spellbook.hint}</p>
           {entries.map((entry) => (
             <div key={entry.id} className={styles.entry}>
-              <Prompt user={PROMPT.guest} command={entry.input} />
-              <div className={styles.output}>
+              <p className={styles.cast}>
+                <Icon name={IconName.Wand} />
+                {entry.input}
+              </p>
+              <div className={entry.failed ? styles.fizzle : styles.result}>
                 {entry.output.map((line) => (
-                  <OutputLine key={line.text} line={line} />
+                  <ResultLine key={line.text} line={line} />
                 ))}
               </div>
             </div>
           ))}
         </div>
         <form className={styles.form} onSubmit={onSubmit}>
-          <label htmlFor={TERMINAL_INPUT_ID} className={Utility.visuallyHidden}>
-            {copy.terminal.inputLabel}
+          <label htmlFor={SPELL_INPUT_ID} className={Utility.visuallyHidden}>
+            {copy.spellbook.inputLabel}
           </label>
-          <span className={styles.symbol} aria-hidden="true">
-            {PROMPT.symbol}
-          </span>
+          <Icon name={IconName.Bolt} className={styles.bolt} />
           <input
-            id={TERMINAL_INPUT_ID}
+            id={SPELL_INPUT_ID}
             className={styles.input}
             value={value}
             onChange={(event) => setValue(event.target.value)}
@@ -129,7 +128,7 @@ export default function Terminal() {
             spellCheck="false"
           />
         </form>
-      </Window>
+      </Folio>
     </div>
   );
 }

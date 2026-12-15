@@ -4,28 +4,27 @@
   gap: var(--space-2);
   padding-block: 0 var(--space-7);
   padding-inline-start: var(--space-6);
-  border-inline-start: var(--border-strong);
+  border-inline-start: var(--border-gold);
 }
 
 .entry:last-child {
   padding-bottom: 0;
 }
 
-/* Timeline node: a hollow square, filled with the accent for the current entry. */
+/* Timeline node: a four-point star. Hollow-looking for the past, accent-filled for the present. */
 .entry::before {
   content: "";
   position: absolute;
-  top: var(--space-2);
-  left: calc(var(--dot-size) / -2 - var(--rule-width) / 2);
-  width: var(--dot-size);
-  height: var(--dot-size);
-  border: var(--border-strong);
-  background-color: var(--color-bg);
+  top: var(--space-1);
+  left: calc(var(--node-size) / -2 - var(--rule-width) / 2);
+  width: var(--node-size);
+  height: var(--node-size);
+  background-color: var(--color-gold);
+  clip-path: var(--shape-star);
   transition: var(--transition-colors);
 }
 
 .current::before {
-  border-color: var(--color-accent);
   background-color: var(--color-accent);
 }
 
@@ -41,7 +40,7 @@
 }
 
 .status {
-  padding-inline: var(--space-2);
+  padding: 0 var(--space-2);
   border: var(--border-accent);
   border-radius: var(--radius-sm);
   color: var(--color-accent);
@@ -55,7 +54,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-1) var(--space-5);
-  font-size: var(--text-sm);
+  font-style: italic;
   color: var(--color-muted);
 }
 

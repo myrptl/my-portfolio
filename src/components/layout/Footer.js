@@ -13,21 +13,23 @@ export default function Footer() {
 
   return (
     <footer className={styles.footer}>
-      <Container className={styles.bar}>
-        <MetaLabel as="p">
-          {COPYRIGHT} {year} {profile.name}
-        </MetaLabel>
-        <MetaLabel as="p" className={styles.colophon}>
-          {copy.footer.colophon}
-        </MetaLabel>
-        <TextLink
-          href={sectionHref(SectionId.Intro)}
-          variant="reveal"
-          trailingIcon={IconName.ArrowUp}
-          className={styles.top}
-        >
-          {copy.footer.toTop}
-        </TextLink>
+      <Container className={styles.inner}>
+        <p className={styles.signature}>{copy.footer.signature}</p>
+        <div className={styles.bar}>
+          <MetaLabel as="p">
+            {COPYRIGHT} {year} {profile.name}
+          </MetaLabel>
+          <TextLink
+            href={sectionHref(SectionId.Intro)}
+            variant="reveal"
+            trailingIcon={IconName.ArrowUp}
+          >
+            {copy.footer.toTop}
+          </TextLink>
+        </div>
+        <p className={styles.small}>
+          {copy.footer.colophon} {copy.footer.disclaimer}
+        </p>
       </Container>
     </footer>
   );

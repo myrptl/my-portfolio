@@ -1,26 +1,21 @@
 import Icon from "@/components/ui/Icon";
 import Section from "@/components/ui/Section";
-import Window from "@/components/ui/Window";
-import { IconName, SectionId } from "@/constants";
-import { copy, skills } from "@/data";
+import { SectionId } from "@/constants";
+import { skills } from "@/data";
 import styles from "./Skills.module.css";
 
-/** Skills rendered as one YAML file: a key per group, a dash per item. */
+/** Skills laid out as the open pages of a spellbook: one discipline per quarter. */
 export default function Skills() {
   return (
     <Section id={SectionId.Skills}>
-      <Window
-        title={copy.skills.file}
-        icon={IconName.File}
-        bodyClassName={styles.groups}
-      >
+      <div className={styles.book}>
         {skills.map((group) => (
           <div key={group.id} className={styles.group}>
             <h3 className={styles.title}>
               <Icon name={group.icon} className={styles.icon} />
-              <span className={styles.key}>{group.key}:</span>
-              <span className={styles.plain}>{group.title}</span>
+              {group.title}
             </h3>
+            <p className={styles.discipline}>{group.discipline}</p>
             <ul className={styles.items}>
               {group.items.map((item) => (
                 <li key={item} className={styles.item}>
@@ -30,7 +25,7 @@ export default function Skills() {
             </ul>
           </div>
         ))}
-      </Window>
+      </div>
     </Section>
   );
 }

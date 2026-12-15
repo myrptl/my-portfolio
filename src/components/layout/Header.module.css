@@ -4,9 +4,9 @@
   position: sticky;
   top: 0;
   z-index: var(--z-header);
-  background-color: var(--color-surface);
-  border-bottom: var(--border-strong);
-  font-size: var(--text-sm);
+  background-color: color-mix(in srgb, var(--color-bg) 92%, transparent);
+  backdrop-filter: saturate(1.2);
+  border-bottom: var(--border-gold);
   transition: var(--transition-colors);
 }
 
@@ -25,13 +25,15 @@
   grid-area: brand;
   display: inline-flex;
   align-items: center;
-  gap: var(--space-2);
-  color: var(--color-ink);
-  white-space: nowrap;
+  gap: var(--space-3);
+  min-width: 0;
 }
 
-.accent {
-  color: var(--color-accent);
+.name {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+  white-space: nowrap;
 }
 
 .nav {
@@ -45,12 +47,17 @@
   gap: var(--space-1);
 }
 
-/* Each item looks like a tmux window tab: "01 work". The active one is inverted. */
 .link {
   display: inline-flex;
+  align-items: baseline;
   gap: var(--space-2);
   padding: var(--space-1) var(--space-3);
-  border-radius: var(--radius-sm);
+  border-bottom: var(--rule-width) solid transparent;
+  font-family: var(--font-display);
+  font-size: var(--text-label);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
   color: var(--color-muted);
   white-space: nowrap;
   transition: var(--transition-colors);
@@ -58,21 +65,15 @@
 
 .link:hover {
   color: var(--color-ink);
-  background-color: var(--color-accent-soft);
 }
 
-.number {
+.numeral {
   color: var(--color-accent);
 }
 
-.active,
-.active:hover {
-  background-color: var(--color-accent);
-  color: var(--color-on-accent);
-}
-
-.active .number {
-  color: var(--color-on-accent);
+.active {
+  color: var(--color-ink);
+  border-bottom-color: var(--color-accent);
 }
 
 .tools {
@@ -86,11 +87,10 @@
   display: none;
   align-items: center;
   gap: var(--space-2);
-  color: var(--color-muted);
   white-space: nowrap;
 }
 
-@media (--bp-md) {
+@media (--bp-xl) {
   .clock {
     display: inline-flex;
   }

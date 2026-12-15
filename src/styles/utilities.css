@@ -21,21 +21,23 @@
   }
 }
 
-/* Small mono label for metadata. Muted, but still 7:1+ contrast. */
+/* Small-caps label for metadata: chapter numbers, dates, categories. */
 .meta {
-  font-family: var(--font-mono);
-  font-size: var(--text-sm);
+  font-family: var(--font-display);
+  font-size: var(--text-label);
+  font-weight: var(--weight-semibold);
   letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
   color: var(--color-muted);
 }
 
-/* A blinking block cursor. */
+/* A blinking ink caret, like a quill resting on the page. */
 .caret {
   display: inline-block;
   width: var(--caret-width);
-  height: 1em;
+  height: 1.1em;
   margin-inline-start: var(--space-1);
-  vertical-align: -0.12em;
+  vertical-align: -0.15em;
   background-color: var(--color-accent);
 }
 
@@ -51,18 +53,22 @@
   }
 }
 
-/* Scroll reveal. Only hidden when JS has opted the element in and motion is allowed. */
+/* Scroll reveal: content surfaces like ink soaking into parchment.
+   Only hidden when JS has opted the element in and motion is allowed. */
 @media (--motion-ok) {
   .reveal {
     opacity: 0;
+    filter: blur(var(--reveal-blur));
     transform: translateY(var(--reveal-offset));
     transition:
       opacity var(--duration-slow) var(--ease-out),
+      filter var(--duration-slow) var(--ease-out),
       transform var(--duration-slow) var(--ease-out);
   }
 
   .reveal.is-visible {
     opacity: 1;
+    filter: none;
     transform: none;
   }
 }

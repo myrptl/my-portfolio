@@ -21,7 +21,7 @@
   color: var(--color-accent);
 }
 
-/* The underline draws in from the left on hover or focus. */
+/* The underline is drawn in from the left on hover or focus, like a quill stroke. */
 .reveal .label {
   background-size: 0 var(--underline-thickness);
 }
@@ -42,9 +42,8 @@
 
 .display {
   font-family: var(--font-display);
-  font-size: var(--text-2xl);
-  font-weight: var(--weight-medium);
-  letter-spacing: var(--tracking-tight);
+  font-size: var(--text-link-display);
+  font-weight: var(--weight-semibold);
   line-height: var(--leading-tight);
 }
 

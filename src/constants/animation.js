@@ -12,40 +12,43 @@ export const SCROLL_SPY_ROOT_MARGIN = "-30% 0px -65% 0px";
 
 export const CLOCK_TICK_MS = 15_000;
 
-/** Typed status line in the hero. */
+/** The quill line in the hero, written and erased one letter at a time. */
 export const TYPEWRITER = Object.freeze({
-  typeMs: 45,
-  deleteMs: 22,
-  holdMs: 2_200,
-  startDelayMs: 600,
+  typeMs: 55,
+  deleteMs: 25,
+  holdMs: 2_400,
+  startDelayMs: 900,
 });
 
-/** ASCII ocean drawn on the hero canvas. Sizes are CSS pixels, speeds are per second. */
-export const WAVE = Object.freeze({
-  cellSize: 14,
-  fontScale: 0.85,
-  fps: 30,
+/**
+ * Candle-spark motes drifting up the hero, plus a trail that follows the pointer like a wand.
+ * Sizes are CSS pixels, speeds are pixels per second.
+ */
+export const SPARKLE = Object.freeze({
+  fps: 40,
   maxDpr: 2,
-  speed: 0.9,
-  // Where the surface sits, as a fraction of canvas height, and how much it rolls.
-  surface: 0.32,
-  swellAmplitude: 0.16,
-  swellFrequency: 0.09,
-  chopAmplitude: 0.06,
-  chopFrequency: 0.27,
-  chopSpeed: 1.7,
-  // Texture below the surface.
-  grainFrequencyX: 0.45,
-  grainFrequencyY: 0.7,
-  grainSpeed: 2,
-  // The pointer lifts the water near it.
-  pointerRadius: 160,
-  pointerLift: 0.18,
-  minAlpha: 0.12,
-  maxAlpha: 0.75,
-  crestChar: "~",
-  // Light to dense, used for depth below the surface.
-  depthChars: Object.freeze([".", ":", "-", "=", "+", "*"]),
+  // One mote per this many square pixels.
+  areaPerMote: 9_000,
+  maxMotes: 160,
+  minRadius: 0.6,
+  maxRadius: 2.2,
+  minRise: 6,
+  maxRise: 22,
+  sway: 8,
+  swayFrequency: 0.6,
+  twinkleFrequency: 1.8,
+  minAlpha: 0.15,
+  maxAlpha: 0.85,
+  // Radius above which a mote also gets a four-point glint.
+  glintRadius: 1.7,
+  glintScale: 3.2,
+  // Wand trail
+  maxTrail: 90,
+  trailPerMove: 3,
+  trailLife: 0.9,
+  trailSpeed: 40,
+  trailGravity: 30,
+  trailRadius: 1.6,
 });
 
 export const MS_PER_SECOND = 1_000;

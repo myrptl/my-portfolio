@@ -5,15 +5,17 @@ export const SectionId = Object.freeze({
   Experience: "experience",
   Skills: "skills",
   Education: "education",
+  Hobbies: "hobbies",
   Contact: "contact",
 });
 
-/** Sections listed in the index navigation, in display order. */
+/** Sections listed in the navigation, in display order. */
 export const NAV_SECTION_IDS = Object.freeze([
   SectionId.Work,
   SectionId.Experience,
   SectionId.Skills,
   SectionId.Education,
+  SectionId.Hobbies,
   SectionId.Contact,
 ]);
 

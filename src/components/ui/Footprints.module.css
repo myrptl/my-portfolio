@@ -1,0 +1,90 @@
+@import "@/styles/breakpoints.css";
+
+.trail {
+  position: relative;
+  height: var(--trail-height);
+  overflow: hidden;
+  container-type: inline-size;
+  border-top: var(--border);
+}
+
+/* The faint printed trail: two rows of prints, the second offset by half a stride.
+   Each tile is one stride wide, so the print sits centred with space either side. */
+.trail::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: var(--color-gold);
+  opacity: 0.3;
+  mask-image: var(--footprint-mask), var(--footprint-mask);
+  mask-size: var(--footprint-gap) var(--footprint-height);
+  mask-repeat: repeat-x;
+  mask-position:
+    0 var(--space-3),
+    calc(var(--footprint-gap) / 2) calc(var(--space-3) + var(--footprint-row));
+}
+
+/* One pair of prints walks the trail on the compositor. */
+.walker {
+  position: absolute;
+  top: var(--space-3);
+  left: 0;
+  width: var(--footprint-gap);
+  height: calc(var(--footprint-row) + var(--footprint-height));
+  transform: translateX(-100%);
+}
+
+.left,
+.right {
+  position: absolute;
+  width: var(--footprint-width);
+  height: var(--footprint-height);
+  background-color: var(--color-accent);
+  mask-image: var(--footprint-mask);
+  mask-size: 100% 100%;
+}
+
+.left {
+  top: 0;
+  left: 0;
+}
+
+.right {
+  top: var(--footprint-row);
+  left: calc(var(--footprint-gap) / 2);
+}
+
+@media (--motion-ok) {
+  .walker {
+    animation: walk var(--duration-walk) linear infinite;
+  }
+
+  .left,
+  .right {
+    animation: step var(--duration-step) steps(1, end) infinite;
+  }
+
+  .right {
+    animation-delay: calc(var(--duration-step) / -2);
+  }
+}
+
+/* Without motion the pair rests near the start of the trail. */
+@media (prefers-reduced-motion: reduce) {
+  .walker {
+    transform: translateX(var(--space-5));
+  }
+}
+
+@keyframes walk {
+  to {
+    transform: translateX(100cqw);
+  }
+}
+
+/* Each foot is pressed for half a stride, then lifts. */
+@keyframes step {
+  50% {
+    opacity: 0.2;
+  }
+}

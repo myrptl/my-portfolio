@@ -4,6 +4,7 @@ import SkipLink from "@/components/layout/SkipLink";
 import Contact from "@/components/sections/Contact";
 import Education from "@/components/sections/Education";
 import Experience from "@/components/sections/Experience";
+import Hobbies from "@/components/sections/Hobbies";
 import Intro from "@/components/sections/Intro";
 import Skills from "@/components/sections/Skills";
 import Work from "@/components/sections/Work";
@@ -21,6 +22,7 @@ export default function App() {
         <Experience />
         <Skills />
         <Education />
+        <Hobbies />
         <Contact />
       </main>
       <Footer />

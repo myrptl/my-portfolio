@@ -25,10 +25,13 @@ html {
 body {
   min-height: 100vh;
   background-color: var(--color-bg);
+  background-image: var(--vignette), var(--texture);
+  background-attachment: fixed;
   color: var(--color-ink);
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
   font-size: var(--text-base);
   line-height: var(--leading-body);
+  font-variant-numeric: oldstyle-nums;
   -webkit-font-smoothing: antialiased;
   transition: var(--transition-colors);
 }
@@ -38,7 +41,7 @@ h2,
 h3,
 h4 {
   font-family: var(--font-display);
-  font-weight: var(--weight-medium);
+  font-weight: var(--weight-semibold);
   line-height: var(--leading-tight);
   letter-spacing: var(--tracking-tight);
   text-wrap: balance;

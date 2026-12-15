@@ -1,0 +1,78 @@
+@import "@/styles/breakpoints.css";
+
+.folio {
+  position: relative;
+  min-width: 0;
+  border: var(--border-strong);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface);
+  box-shadow: var(--folio-shadow);
+  transition: var(--transition-colors);
+}
+
+/* Gold diamonds on the top corners, like brass fittings on an old ledger. */
+.folio::before,
+.folio::after {
+  content: "";
+  position: absolute;
+  top: calc(var(--marker-size) / -2);
+  width: var(--marker-size);
+  height: var(--marker-size);
+  background-color: var(--color-gold);
+  transform: rotate(45deg);
+}
+
+.folio::before {
+  left: var(--space-5);
+}
+
+.folio::after {
+  right: var(--space-5);
+}
+
+/* Lights up while anything inside holds focus, e.g. the spell console input. */
+.folio:focus-within {
+  border-color: var(--color-accent);
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+  margin-inline: var(--space-5);
+  padding-block: var(--space-4) var(--space-3);
+  border-bottom: var(--border);
+  font-family: var(--font-display);
+  font-size: var(--text-label);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+.title {
+  flex: 1 1 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.meta {
+  margin-inline-start: auto;
+}
+
+.body {
+  padding: var(--space-5);
+}
+
+@media (--bp-md) {
+  .head {
+    margin-inline: var(--space-6);
+  }
+
+  .body {
+    padding: var(--space-6);
+  }
+}

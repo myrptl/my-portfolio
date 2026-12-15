@@ -1,11 +1,11 @@
 import Container from "@/components/ui/Container";
 import Icon from "@/components/ui/Icon";
+import Seal from "@/components/ui/Seal";
 import { features } from "@/config";
 import {
   CLOCK_TICK_MS,
   IconName,
   NAV_SECTION_IDS,
-  PROMPT,
   SectionId,
   Utility,
 } from "@/constants";
@@ -18,14 +18,14 @@ import styles from "./Header.module.css";
 function LocalClock() {
   const time = useLocalTime(profile.timeZone, CLOCK_TICK_MS);
   return (
-    <time dateTime={time.dateTime} className={styles.clock}>
-      <Icon name={IconName.Clock} />
+    <time dateTime={time.dateTime} className={cx(Utility.meta, styles.clock)}>
+      <Icon name={IconName.Hourglass} />
       {copy.localTime(time.label, profile.city)}
     </time>
   );
 }
 
-/** A tmux-style status bar: session name, numbered windows, clock and theme switch. */
+/** Wax-seal monogram, chapter navigation in roman numerals, clock and Lumos/Nox switch. */
 export default function Header() {
   const activeId = useScrollSpy(NAV_SECTION_IDS);
 
@@ -33,10 +33,8 @@ export default function Header() {
     <header className={styles.header}>
       <Container className={styles.bar}>
         <a href={sectionHref(SectionId.Intro)} className={styles.brand}>
-          <Icon name={IconName.Terminal} />
-          <span>
-            <span className={styles.accent}>{PROMPT.user}</span>@{PROMPT.host}
-          </span>
+          <Seal>{profile.initials}</Seal>
+          <span className={styles.name}>{profile.name}</span>
           <span className={Utility.visuallyHidden}>{copy.homeSuffix}</span>
         </a>
 
@@ -51,7 +49,9 @@ export default function Header() {
                     className={cx(styles.link, isActive && styles.active)}
                     aria-current={isActive ? "location" : undefined}
                   >
-                    <span className={styles.number}>{sections[id].number}</span>
+                    <span className={styles.numeral}>
+                      {sections[id].chapter}
+                    </span>
                     {sections[id].label}
                   </a>
                 </li>
