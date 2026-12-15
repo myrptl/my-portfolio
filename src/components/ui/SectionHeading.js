@@ -4,18 +4,22 @@ import { cx } from "@/utils";
 import Icon from "./Icon";
 import styles from "./SectionHeading.module.css";
 
-/** "Chapter II", a themed kicker, then the plain title with a gold flourish beneath. */
+/** A big sector number, the racing kicker, then the plain title. */
 export default function SectionHeading({ id, meta, className }) {
   return (
     <header className={cx(styles.heading, className)}>
-      <p className={cx(Utility.meta, styles.chapter)}>
-        <Icon name={meta.icon} className={styles.icon} />
-        {copy.chapter(meta.chapter)}
+      <p className={styles.number} aria-hidden="true">
+        {meta.number}
+      </p>
+      <p className={cx(Utility.meta, styles.kicker)}>
+        <Icon name={meta.icon} />
+        <span>
+          {copy.sector(meta.number)} · {meta.kicker}
+        </span>
       </p>
       <h2 id={id} className={styles.title}>
         {meta.title}
       </h2>
-      <p className={styles.kicker}>{meta.kicker}</p>
     </header>
   );
 }

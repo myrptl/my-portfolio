@@ -6,6 +6,8 @@
 
 .heading {
   font-size: var(--text-xl);
+  font-style: italic;
+  text-transform: uppercase;
 }
 
 .body {
@@ -21,33 +23,47 @@
 }
 
 .hint {
-  font-style: italic;
   color: var(--color-muted);
 }
 
 .entry {
   display: grid;
-  gap: var(--space-1);
-}
-
-.cast {
-  display: inline-flex;
-  align-items: center;
   gap: var(--space-2);
-  font-family: var(--font-display);
-  font-weight: var(--weight-semibold);
-  color: var(--color-accent);
 }
 
-.result,
-.fizzle {
-  display: grid;
-  padding-inline-start: var(--space-6);
+.message {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
   overflow-wrap: anywhere;
 }
 
-.fizzle {
-  font-style: italic;
+/* Speaker tags, like the driver/engineer labels on a radio transcript. */
+.speaker {
+  flex-shrink: 0;
+  min-width: var(--space-7);
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-sm);
+  text-align: center;
+}
+
+.message .you {
+  border: var(--border-strong);
+  color: var(--color-ink);
+}
+
+.message .pit {
+  background-color: var(--color-yellow);
+  color: var(--color-on-yellow);
+}
+
+.reply,
+.missed {
+  display: grid;
+  min-width: 0;
+}
+
+.missed {
   color: var(--color-muted);
 }
 
@@ -63,8 +79,8 @@
   border-top-color: var(--color-accent);
 }
 
-.bolt {
-  color: var(--color-accent);
+.mic {
+  color: var(--color-red);
 }
 
 .input {
@@ -73,11 +89,11 @@
   padding-block: var(--space-1);
   border: none;
   background: transparent;
-  font-family: var(--font-display);
+  font-family: var(--font-mono);
   caret-color: var(--color-accent);
 }
 
-/* The focus ring is drawn on the whole folio (see Folio.module.css :focus-within). */
+/* The focus highlight is drawn on the whole panel (Panel.module.css :focus-within). */
 .input:focus-visible {
   outline: none;
 }

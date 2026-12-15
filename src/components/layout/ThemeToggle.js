@@ -4,7 +4,7 @@ import { copy } from "@/data";
 import { useTheme } from "@/hooks";
 import styles from "./ThemeToggle.module.css";
 
-/** Lumos lights the parchment; Nox brings on the night. */
+/** Switches between the night race (dark) and the day race (light). */
 export default function ThemeToggle() {
   const { theme, toggleTheme } = useTheme();
   const isDark = theme === Theme.Dark;
@@ -14,13 +14,13 @@ export default function ThemeToggle() {
       type="button"
       className={styles.toggle}
       onClick={toggleTheme}
-      aria-label={isDark ? copy.theme.toLight : copy.theme.toDark}
+      aria-label={isDark ? copy.theme.toDay : copy.theme.toNight}
     >
       <Icon
-        name={isDark ? IconName.Candle : IconName.Moon}
+        name={isDark ? IconName.Sun : IconName.Moon}
         className={styles.icon}
       />
-      <span>{isDark ? copy.theme.lumos : copy.theme.nox}</span>
+      <span>{isDark ? copy.theme.day : copy.theme.night}</span>
     </button>
   );
 }

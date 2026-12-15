@@ -2,50 +2,50 @@ import { IconName } from "../constants/icons.js";
 import { SectionId } from "../constants/sections.js";
 
 /**
- * `chapter` is the roman numeral, `kicker` the themed line above the title,
+ * `number` is the sector number, `kicker` the racing line above the title,
  * `label` the short nav name. Titles stay plain so the page is clear to anyone.
  */
 export const sections = Object.freeze({
   [SectionId.Work]: {
-    chapter: "I",
+    number: "01",
     label: "Work",
-    kicker: "Charms & contraptions",
+    kicker: "Race wins",
     title: "What I have built",
-    icon: IconName.Wand,
+    icon: IconName.Trophy,
   },
   [SectionId.Experience]: {
-    chapter: "II",
+    number: "02",
     label: "Experience",
-    kicker: "The records of service",
+    kicker: "Team history",
     title: "Where I have worked",
-    icon: IconName.Castle,
+    icon: IconName.Helmet,
   },
   [SectionId.Skills]: {
-    chapter: "III",
+    number: "03",
     label: "Skills",
-    kicker: "The spellbook",
+    kicker: "The setup sheet",
     title: "What I work with",
-    icon: IconName.Book,
+    icon: IconName.Wrench,
   },
   [SectionId.Education]: {
-    chapter: "IV",
+    number: "04",
     label: "Education",
-    kicker: "Schooling & examinations",
+    kicker: "Junior formula",
     title: "Education",
     icon: IconName.Graduation,
   },
   [SectionId.Hobbies]: {
-    chapter: "V",
-    label: "Off duty",
-    kicker: "Beyond the castle walls",
+    number: "05",
+    label: "Off track",
+    kicker: "Off the track",
     title: "When I am not coding",
-    icon: IconName.Map,
+    icon: IconName.RaceFlag,
   },
   [SectionId.Contact]: {
-    chapter: "VI",
+    number: "06",
     label: "Contact",
-    kicker: "Owl post",
+    kicker: "Pit wall",
     title: "Get in touch",
-    icon: IconName.Owl,
+    icon: IconName.Headset,
   },
 });

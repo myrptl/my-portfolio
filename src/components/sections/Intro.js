@@ -1,51 +1,67 @@
 import Container from "@/components/ui/Container";
-import Folio from "@/components/ui/Folio";
 import Icon from "@/components/ui/Icon";
-import Seal from "@/components/ui/Seal";
+import NumberPlate from "@/components/ui/NumberPlate";
+import Panel from "@/components/ui/Panel";
 import TextLink from "@/components/ui/TextLink";
-import { IconName, SectionId, TYPEWRITER, Utility } from "@/constants";
+import {
+  IconName,
+  RADIO_BAR_COUNT,
+  SectionId,
+  TYPEWRITER,
+  Utility,
+} from "@/constants";
 import { activeSocials, copy, profile } from "@/data";
 import { useMotionEnabled, useTypewriter } from "@/hooks";
 import { cx } from "@/utils";
-import SparkleField from "./SparkleField";
+import Circuit from "./Circuit";
+import StartLights from "./StartLights";
 import styles from "./Intro.module.css";
 
 const NAME_ID = `${SectionId.Intro}-name`;
+const RADIO_BARS = Array.from({ length: RADIO_BAR_COUNT }, (_, index) => index);
 
-function QuillLine() {
+function RadioLine() {
   const motionEnabled = useMotionEnabled();
-  const text = useTypewriter(profile.quillLines, TYPEWRITER, motionEnabled);
+  const text = useTypewriter(profile.radioLines, TYPEWRITER, motionEnabled);
 
   // Decorative: the same facts are written out in full further down the page.
   return (
-    <p className={styles.quill} aria-hidden="true">
-      <Icon name={IconName.Quill} className={styles.quillIcon} />
-      <span>{text}</span>
-      <span className={Utility.caret} />
-    </p>
+    <div className={styles.radio} aria-hidden="true">
+      <span className={cx(Utility.meta, styles.radioLabel)}>
+        <Icon name={IconName.Headset} />
+        {copy.intro.radioLabel}
+        <span className={styles.bars}>
+          {RADIO_BARS.map((index) => (
+            <span key={index} className={styles.bar} />
+          ))}
+        </span>
+      </span>
+      <p className={styles.radioText}>
+        {text}
+        <span className={Utility.caret} />
+      </p>
+    </div>
   );
 }
 
-function Registration() {
+function DriverCard() {
   return (
-    <Folio
+    <Panel
       as="aside"
-      title={copy.intro.registrationTitle}
-      icon={IconName.Scroll}
-      aria-label={copy.intro.registrationLabel}
+      title={copy.intro.driverCardTitle}
+      icon={IconName.Helmet}
+      meta={<NumberPlate>{profile.initials}</NumberPlate>}
+      aria-label={copy.intro.driverCardLabel}
     >
-      <dl className={styles.registration}>
-        {profile.registration.map((row) => (
+      <dl className={styles.card}>
+        {profile.driverCard.map((row) => (
           <div key={row.label} className={styles.row}>
-            <dt className={styles.rowLabel}>{row.label}</dt>
+            <dt className={cx(Utility.meta, styles.rowLabel)}>{row.label}</dt>
             <dd className={styles.rowValue}>{row.value}</dd>
           </div>
         ))}
       </dl>
-      <Seal size="lg" className={styles.seal}>
-        {profile.initials}
-      </Seal>
-    </Folio>
+    </Panel>
   );
 }
 
@@ -56,13 +72,10 @@ export default function Intro() {
       className={styles.intro}
       aria-labelledby={NAME_ID}
     >
-      <SparkleField />
       <Container className={cx(Utility.grid, styles.inner)}>
         <div className={styles.main}>
-          <p className={cx(Utility.meta, styles.kicker)}>
-            <Icon name={IconName.Star} />
-            {copy.intro.kicker}
-          </p>
+          <StartLights />
+          <p className={cx(Utility.meta, styles.kicker)}>{copy.intro.kicker}</p>
           <h1 id={NAME_ID} className={styles.name}>
             <span className={styles.nameLine}>{profile.givenName}</span>
             <span className={cx(styles.nameLine, styles.family)}>
@@ -70,26 +83,19 @@ export default function Intro() {
             </span>
           </h1>
           <p className={styles.role}>
-            <Icon name={IconName.Castle} />
+            <Icon name={IconName.Briefcase} />
             {profile.role}, {profile.company}
             <span className={styles.divider} aria-hidden="true" />
             <Icon name={IconName.MapPin} />
             {profile.location}
           </p>
-          <QuillLine />
-
-          <div className={styles.letter}>
-            <p className={styles.salutation}>{copy.intro.salutation}</p>
-            <p className={styles.positioning}>{profile.positioning}</p>
+          <RadioLine />
+          <p className={styles.positioning}>{profile.positioning}</p>
+          <div className={styles.about}>
             {profile.about.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}
-            <p className={styles.signOff}>
-              {copy.intro.signOff}
-              <span className={styles.signature}>{profile.name}</span>
-            </p>
           </div>
-
           <ul className={styles.links} aria-label={copy.intro.linksLabel}>
             {activeSocials.map((social) => (
               <li key={social.id}>
@@ -105,7 +111,8 @@ export default function Intro() {
           </ul>
         </div>
         <div className={styles.side}>
-          <Registration />
+          <DriverCard />
+          <Circuit />
         </div>
       </Container>
     </section>

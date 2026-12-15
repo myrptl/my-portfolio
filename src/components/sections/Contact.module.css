@@ -1,6 +1,6 @@
 .lead {
   font-size: var(--text-xl);
-  font-style: italic;
+  font-weight: var(--weight-semibold);
   line-height: var(--leading-snug);
   max-width: var(--measure);
   margin-bottom: var(--space-6);
@@ -12,7 +12,7 @@
 
 .list {
   display: grid;
-  border-top: var(--border-gold);
+  border-top: var(--border-strong);
 }
 
 .item {
@@ -21,5 +21,5 @@
   align-items: center;
   gap: var(--space-4);
   padding-block: var(--space-4);
-  border-bottom: var(--border-gold);
+  border-bottom: var(--border-strong);
 }

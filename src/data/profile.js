@@ -19,22 +19,23 @@ export const profile = Object.freeze({
     "I would rather prototype a requirement than argue about it. A working model in front of stakeholders is how I keep scope creep out of the last sprint.",
     "I also work with an AI agent every day, and I put real effort into teaching it how our team builds: steering files, persistent memory, MCP.",
   ],
-  // Lines the quill writes out one after another in the hero. Every line is a fact from the résumé.
-  quillLines: [
+  // Team-radio messages typed out one after another in the hero. Every line is a fact from the résumé.
+  radioLines: [
     "building React/Redux frontends for enterprise teams",
-    "shipping 35–40% faster with AWS Kiro",
+    "delivery is 35–40% faster with AWS Kiro",
     "turning vague requirements into working prototypes",
     "remediating VAPT and dependency vulnerabilities",
     "mentoring a team of frontend developers",
   ],
-  // The registration card beside the intro. Playful labels, factual values.
-  registration: [
+  // The driver card beside the intro. Racing labels, factual values.
+  driverCard: [
+    { label: "Team", value: "Monocept" },
     { label: "Role", value: "Senior Software Engineer" },
-    { label: "Guild", value: "Monocept" },
-    { label: "Years of practice", value: "6+" },
-    { label: "Wand of choice", value: "React & Redux" },
-    { label: "Familiar", value: "AWS Kiro" },
-    { label: "Resides in", value: "Gurugram, India" },
+    { label: "Seasons", value: "6+" },
+    { label: "Power unit", value: "React & Redux" },
+    { label: "Race engineer", value: "AWS Kiro" },
+    { label: "Delivery gain", value: "35–40% faster" },
+    { label: "Home circuit", value: "Gurugram, India" },
   ],
   resumeFileName: "Mayur_Patel_Resume.pdf",
 });

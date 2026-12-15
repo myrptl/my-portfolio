@@ -12,43 +12,24 @@ export const SCROLL_SPY_ROOT_MARGIN = "-30% 0px -65% 0px";
 
 export const CLOCK_TICK_MS = 15_000;
 
-/** The quill line in the hero, written and erased one letter at a time. */
+/** The team-radio line in the hero, typed and cleared one character at a time. */
 export const TYPEWRITER = Object.freeze({
-  typeMs: 55,
-  deleteMs: 25,
-  holdMs: 2_400,
-  startDelayMs: 900,
+  typeMs: 40,
+  deleteMs: 18,
+  holdMs: 2_200,
+  startDelayMs: 3_600,
 });
 
-/**
- * Candle-spark motes drifting up the hero, plus a trail that follows the pointer like a wand.
- * Sizes are CSS pixels, speeds are pixels per second.
- */
-export const SPARKLE = Object.freeze({
-  fps: 40,
-  maxDpr: 2,
-  // One mote per this many square pixels.
-  areaPerMote: 9_000,
-  maxMotes: 160,
-  minRadius: 0.6,
-  maxRadius: 2.2,
-  minRise: 6,
-  maxRise: 22,
-  sway: 8,
-  swayFrequency: 0.6,
-  twinkleFrequency: 1.8,
-  minAlpha: 0.15,
-  maxAlpha: 0.85,
-  // Radius above which a mote also gets a four-point glint.
-  glintRadius: 1.7,
-  glintScale: 3.2,
-  // Wand trail
-  maxTrail: 90,
-  trailPerMove: 3,
-  trailLife: 0.9,
-  trailSpeed: 40,
-  trailGravity: 30,
-  trailRadius: 1.6,
-});
+/** Number of start lights. Timing lives in tokens.css (--light-step, --light-hold). */
+export const START_LIGHT_COUNT = 5;
 
-export const MS_PER_SECOND = 1_000;
+/** Number of level bars in the team-radio indicator. */
+export const RADIO_BAR_COUNT = 5;
+
+/** The car's lap of the circuit map, for SVG animateMotion. */
+export const LAP = Object.freeze({
+  seconds: 9,
+  // Length of the highlighted "fastest lap" segment, as a share of pathLength.
+  trailLength: 14,
+  pathLength: 100,
+});

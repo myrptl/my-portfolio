@@ -8,14 +8,14 @@
   padding-inline-start: var(--space-5);
 }
 
-/* A small gold diamond in place of a bullet. */
+/* A short red speed stripe in place of a bullet. */
 .item::before {
   content: "";
   position: absolute;
   top: var(--marker-offset);
-  left: var(--space-1);
-  width: var(--marker-size);
-  height: var(--marker-size);
-  background-color: var(--color-gold);
-  transform: rotate(45deg);
+  left: 0;
+  width: var(--space-3);
+  height: var(--bar-width);
+  background-color: var(--color-red);
+  transform: skewX(var(--skew));
 }

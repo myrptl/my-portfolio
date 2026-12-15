@@ -5,7 +5,7 @@ import TextLink from "@/components/ui/TextLink";
 import { features } from "@/config";
 import { IconName, SectionId } from "@/constants";
 import { activeSocials, copy, profile } from "@/data";
-import SpellBook from "./SpellBook";
+import TeamRadio from "./TeamRadio";
 import styles from "./Contact.module.css";
 
 const otherLinks = activeSocials.filter((social) => social.external);
@@ -46,7 +46,7 @@ export default function Contact() {
             href={resumeUrl}
             download={profile.resumeFileName}
             variant="reveal"
-            icon={IconName.Scroll}
+            icon={IconName.File}
             trailingIcon={IconName.Download}
           >
             {copy.contact.resume}
@@ -55,7 +55,7 @@ export default function Contact() {
         </li>
       </ul>
 
-      {features.spellbook && <SpellBook />}
+      {features.teamRadio && <TeamRadio />}
     </Section>
   );
 }

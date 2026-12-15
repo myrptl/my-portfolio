@@ -17,16 +17,17 @@ Copy `.env.example` to `.env` and set `VITE_SITE_URL` before deploying. It feeds
 
 ## Where things live
 
-| Change                                              | File                                         |
-| --------------------------------------------------- | -------------------------------------------- |
-| Text, jobs, projects, skills, links                 | `src/data/`                                  |
-| Colours, fonts, spacing, grid, motion               | `src/styles/tokens.css`                      |
-| Breakpoints                                         | `src/styles/breakpoints.css`                 |
-| Feature flags (theme toggle, motion, spell console) | `src/config/features.js`                     |
-| Default theme (parchment)                           | `src/constants/theme.js`                     |
-| Spells in the console                               | `src/data/spells.js`                         |
-| Hobbies                                             | `src/data/hobbies.js`                        |
-| Icons                                               | `src/components/ui/iconPaths.js`             |
-| Hero sparkle tuning                                 | `SPARKLE` in `src/constants/animation.js`    |
-| Site metadata                                       | `src/config/site.js`, `src/constants/seo.js` |
-| Résumé PDF                                          | `src/assets/resume.pdf`                      |
+| Change                                           | File                                                  |
+| ------------------------------------------------ | ----------------------------------------------------- |
+| Text, jobs, projects, skills, links              | `src/data/`                                           |
+| Colours, fonts, spacing, grid, motion            | `src/styles/tokens.css`                               |
+| Breakpoints                                      | `src/styles/breakpoints.css`                          |
+| Feature flags (theme toggle, motion, team radio) | `src/config/features.js`                              |
+| Default theme (night race)                       | `src/constants/theme.js`                              |
+| Team radio calls                                 | `src/data/radio.js`                                   |
+| Hobbies                                          | `src/data/hobbies.js`                                 |
+| Icons                                            | `src/components/ui/iconPaths.js`                      |
+| Start lights, lap speed, radio line timing       | `src/constants/animation.js`, `src/styles/tokens.css` |
+| Circuit shape                                    | `src/constants/circuit.js`                            |
+| Site metadata                                    | `src/config/site.js`, `src/constants/seo.js`          |
+| Résumé PDF                                       | `src/assets/resume.pdf`                               |

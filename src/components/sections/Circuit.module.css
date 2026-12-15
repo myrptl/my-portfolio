@@ -1,0 +1,41 @@
+.map {
+  width: 100%;
+  height: var(--circuit-height);
+  overflow: visible;
+}
+
+.track,
+.centre,
+.trail {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.track {
+  stroke: var(--color-line-strong);
+  stroke-width: var(--circuit-stroke);
+}
+
+.centre {
+  stroke: var(--color-bg);
+  stroke-width: var(--circuit-line);
+  stroke-dasharray: var(--circuit-dash);
+}
+
+/* The fastest-lap segment chasing the car. */
+.trail {
+  stroke: var(--color-red);
+  stroke-width: var(--circuit-stroke);
+}
+
+.start {
+  stroke: var(--color-ink);
+  stroke-width: var(--circuit-line);
+}
+
+.car {
+  fill: var(--color-yellow);
+  stroke: var(--color-on-yellow);
+  stroke-width: var(--circuit-line);
+}

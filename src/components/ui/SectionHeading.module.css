@@ -6,50 +6,37 @@
   align-content: start;
 }
 
-.chapter {
+/* The outlined sector number, set in heavy racing italics. */
+.number {
+  font-family: var(--font-display);
+  font-size: var(--text-3xl);
+  font-weight: var(--weight-black);
+  font-style: italic;
+  line-height: var(--leading-display);
+  color: transparent;
+  -webkit-text-stroke: var(--text-stroke) var(--color-outline);
+}
+
+@supports not (-webkit-text-stroke: 1px black) {
+  .number {
+    color: var(--color-red);
+  }
+}
+
+.kicker {
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
   color: var(--color-accent);
 }
 
-.icon {
-  color: var(--color-gold);
-}
-
 .title {
   font-size: var(--text-3xl);
+  font-weight: var(--weight-black);
   line-height: var(--leading-tight);
-  color: var(--color-ink);
-}
-
-/* Italic kicker with a gold rule and diamond, like a chapter ornament. */
-.kicker {
-  position: relative;
-  padding-top: var(--space-3);
+  text-transform: uppercase;
   font-style: italic;
-  font-size: var(--text-lg);
-  color: var(--color-muted);
-}
-
-.kicker::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: var(--space-8);
-  border-top: var(--border-gold);
-}
-
-.kicker::after {
-  content: "";
-  position: absolute;
-  top: calc(var(--marker-size) / -2);
-  left: calc(var(--space-8) / 2 - var(--marker-size) / 2);
-  width: var(--marker-size);
-  height: var(--marker-size);
-  background-color: var(--color-gold);
-  transform: rotate(45deg);
+  color: var(--color-display);
 }
 
 @media (--bp-lg) {

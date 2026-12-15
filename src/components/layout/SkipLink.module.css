@@ -5,9 +5,9 @@
   z-index: var(--z-skip-link);
   padding: var(--space-2) var(--space-4);
   border-radius: var(--radius-sm);
-  background-color: var(--color-accent);
-  color: var(--color-on-accent);
-  font-size: var(--text-sm);
+  background-color: var(--color-yellow);
+  color: var(--color-on-yellow);
+  font-weight: var(--weight-bold);
   transform: translateY(calc(-100% - var(--space-6)));
 }
 

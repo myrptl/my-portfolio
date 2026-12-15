@@ -1,0 +1,31 @@
+@import "@/styles/breakpoints.css";
+
+.kerb {
+  height: var(--kerb-height);
+  overflow: hidden;
+}
+
+/* Two blocks wider than the box, slid by exactly one red+white pair: a seamless loop. */
+.stripes {
+  width: calc(100% + var(--kerb-block) * 4);
+  height: 100%;
+  background: var(--kerb);
+  transition: var(--transition-colors);
+}
+
+@media (--motion-ok) {
+  .stripes {
+    animation: roll var(--duration-kerb) linear infinite;
+  }
+}
+
+/* One stripe pair measured along the x axis: block × 2 ÷ sin(115°). Rounded up so the seam stays hidden. */
+@keyframes roll {
+  from {
+    transform: translateX(calc(var(--kerb-block) * -2.207));
+  }
+
+  to {
+    transform: none;
+  }
+}

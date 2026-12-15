@@ -8,15 +8,18 @@
 
 .name {
   font-size: var(--text-3xl);
-  font-weight: var(--weight-bold);
+  font-weight: var(--weight-black);
+  font-style: italic;
   line-height: var(--leading-display);
+  text-transform: uppercase;
   color: var(--color-display);
-  transition: letter-spacing var(--duration-slow) var(--ease-out);
+  transition: transform var(--duration-slow) var(--ease-out);
 }
 
+/* On hover the title lunges forward, like a car launching off the line. */
 @media (--hover) and (--motion-ok) {
   article:hover .name {
-    letter-spacing: var(--tracking-label);
+    transform: translateX(var(--space-4));
   }
 }
 
@@ -24,7 +27,6 @@
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-2) var(--space-5);
-  font-style: italic;
   color: var(--color-muted);
 }
 
@@ -49,23 +51,24 @@
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
+  color: var(--color-accent);
 }
 
 .labelIcon {
-  color: var(--color-gold);
+  color: var(--color-red);
 }
 
 .text {
   max-width: var(--measure);
 }
 
-/* The outcome is set like an illuminated note in the margin. */
+/* The result reads like a podium board: yellow bar, bold text. */
 .outcome {
   padding: var(--space-4) var(--space-5);
-  border-inline-start: var(--border-accent);
+  border-inline-start: var(--bar-accent);
   background-color: var(--color-accent-soft);
-  font-family: var(--font-display);
   font-size: var(--text-xl);
+  font-weight: var(--weight-bold);
   line-height: var(--leading-snug);
 }
 

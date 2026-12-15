@@ -1,23 +1,24 @@
 import { useEffect, useRef, useState } from "react";
-import Folio from "@/components/ui/Folio";
 import Icon from "@/components/ui/Icon";
+import Panel from "@/components/ui/Panel";
 import TextLink from "@/components/ui/TextLink";
 import {
   IconName,
-  SPELL_HISTORY_LIMIT,
-  SPELL_INPUT_ID,
-  SpellAction,
+  RADIO_HISTORY_LIMIT,
+  RADIO_INPUT_ID,
+  RadioAction,
   Theme,
   Utility,
 } from "@/constants";
 import { copy } from "@/data";
-import { findSpell } from "@/data/spells";
+import { findCall } from "@/data/radio";
 import { useTheme } from "@/hooks";
-import styles from "./SpellBook.module.css";
+import { cx } from "@/utils";
+import styles from "./TeamRadio.module.css";
 
 const HISTORY_KEYS = { up: "ArrowUp", down: "ArrowDown" };
 
-function ResultLine({ line }) {
+function ReplyLine({ line }) {
   if (!line.href) return <p>{line.text}</p>;
   return (
     <p>
@@ -28,8 +29,8 @@ function ResultLine({ line }) {
   );
 }
 
-/** A small console that answers spells. Spells and their answers come from data/spells.js. */
-export default function SpellBook() {
+/** A small console styled as team radio. Calls and replies come from data/radio.js. */
+export default function TeamRadio() {
   const [entries, setEntries] = useState([]);
   const [value, setValue] = useState("");
   const [history, setHistory] = useState([]);
@@ -43,32 +44,30 @@ export default function SpellBook() {
     if (log) log.scrollTop = log.scrollHeight;
   }, [entries]);
 
-  const cast = (raw) => {
+  const send = (raw) => {
     const input = raw.trim();
     if (!input) return;
-    const spell = findSpell(input);
+    const call = findCall(input);
 
-    setHistory((prev) => [input, ...prev].slice(0, SPELL_HISTORY_LIMIT));
+    setHistory((prev) => [input, ...prev].slice(0, RADIO_HISTORY_LIMIT));
     setCursor(-1);
 
-    if (spell?.action === SpellAction.Clear) {
+    if (call?.action === RadioAction.Clear) {
       setEntries([]);
       return;
     }
-    if (spell?.action === SpellAction.Light) setTheme(Theme.Light);
-    if (spell?.action === SpellAction.Dark) setTheme(Theme.Dark);
+    if (call?.action === RadioAction.Day) setTheme(Theme.Light);
+    if (call?.action === RadioAction.Night) setTheme(Theme.Dark);
 
-    const output = spell
-      ? spell.run()
-      : [{ text: copy.spellbook.notFound(input) }];
+    const reply = call ? call.run() : [{ text: copy.radio.notFound(input) }];
     nextId.current += 1;
     const id = nextId.current;
-    setEntries((prev) => [...prev, { id, input, output, failed: !spell }]);
+    setEntries((prev) => [...prev, { id, input, reply, missed: !call }]);
   };
 
   const onSubmit = (event) => {
     event.preventDefault();
-    cast(value);
+    send(value);
     setValue("");
   };
 
@@ -84,10 +83,10 @@ export default function SpellBook() {
 
   return (
     <div className={styles.wrap}>
-      <h3 className={styles.heading}>{copy.spellbook.heading}</h3>
-      <Folio
-        title={copy.spellbook.title}
-        icon={IconName.Wand}
+      <h3 className={styles.heading}>{copy.radio.heading}</h3>
+      <Panel
+        title={copy.radio.title}
+        icon={IconName.Headset}
         bodyClassName={styles.body}
       >
         <div
@@ -95,30 +94,37 @@ export default function SpellBook() {
           className={styles.log}
           role="log"
           aria-live="polite"
-          aria-label={copy.spellbook.logLabel}
+          aria-label={copy.radio.logLabel}
         >
-          <p className={styles.hint}>{copy.spellbook.hint}</p>
+          <p className={styles.hint}>{copy.radio.hint}</p>
           {entries.map((entry) => (
             <div key={entry.id} className={styles.entry}>
-              <p className={styles.cast}>
-                <Icon name={IconName.Wand} />
+              <p className={styles.message}>
+                <span className={cx(Utility.meta, styles.speaker, styles.you)}>
+                  {copy.radio.you}
+                </span>
                 {entry.input}
               </p>
-              <div className={entry.failed ? styles.fizzle : styles.result}>
-                {entry.output.map((line) => (
-                  <ResultLine key={line.text} line={line} />
-                ))}
+              <div className={styles.message}>
+                <span className={cx(Utility.meta, styles.speaker, styles.pit)}>
+                  {copy.radio.pit}
+                </span>
+                <div className={entry.missed ? styles.missed : styles.reply}>
+                  {entry.reply.map((line) => (
+                    <ReplyLine key={line.text} line={line} />
+                  ))}
+                </div>
               </div>
             </div>
           ))}
         </div>
         <form className={styles.form} onSubmit={onSubmit}>
-          <label htmlFor={SPELL_INPUT_ID} className={Utility.visuallyHidden}>
-            {copy.spellbook.inputLabel}
+          <label htmlFor={RADIO_INPUT_ID} className={Utility.visuallyHidden}>
+            {copy.radio.inputLabel}
           </label>
-          <Icon name={IconName.Bolt} className={styles.bolt} />
+          <Icon name={IconName.Headset} className={styles.mic} />
           <input
-            id={SPELL_INPUT_ID}
+            id={RADIO_INPUT_ID}
             className={styles.input}
             value={value}
             onChange={(event) => setValue(event.target.value)}
@@ -128,7 +134,7 @@ export default function SpellBook() {
             spellCheck="false"
           />
         </form>
-      </Folio>
+      </Panel>
     </div>
   );
 }

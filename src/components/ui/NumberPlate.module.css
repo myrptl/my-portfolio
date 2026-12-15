@@ -1,0 +1,41 @@
+@import "@/styles/breakpoints.css";
+
+/* Yellow plate with navy figures and a red underline stripe, leaning forward. */
+.plate {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  background-color: var(--color-yellow);
+  border-bottom: var(--bar-red);
+  border-radius: var(--radius-sm);
+  color: var(--color-on-yellow);
+  transform: skewX(var(--skew));
+  transition: transform var(--duration-slow) var(--ease-out);
+}
+
+/* Counter-skew the text so the plate leans but the figures stay crisp. */
+.text {
+  font-family: var(--font-display);
+  font-weight: var(--weight-black);
+  font-style: italic;
+  line-height: 1;
+  transform: skewX(var(--skew-back));
+}
+
+.sm {
+  height: var(--plate-size);
+  padding-inline: var(--space-2);
+  font-size: var(--text-lg);
+}
+
+.lg {
+  height: var(--plate-size-lg);
+  padding-inline: var(--space-4);
+  font-size: var(--text-2xl);
+}
+
+@media (--hover) and (--motion-ok) {
+  a:hover .plate {
+    transform: skewX(var(--skew)) translateX(var(--space-1));
+  }
+}

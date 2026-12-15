@@ -1,7 +1,12 @@
 .footer {
-  border-top: var(--border-gold);
   background-color: var(--color-surface);
   transition: var(--transition-colors);
+}
+
+/* A chequered flag strip across the top of the footer. */
+.flag {
+  height: calc(var(--chequer-size) * 3);
+  background: var(--chequer);
 }
 
 .inner {
@@ -12,8 +17,11 @@
 
 .signature {
   font-family: var(--font-display);
-  font-size: var(--text-xl);
-  color: var(--color-ink);
+  font-size: var(--text-2xl);
+  font-weight: var(--weight-black);
+  font-style: italic;
+  text-transform: uppercase;
+  line-height: var(--leading-tight);
 }
 
 .bar {
@@ -28,6 +36,5 @@
 
 .small {
   font-size: var(--text-sm);
-  font-style: italic;
   color: var(--color-muted);
 }

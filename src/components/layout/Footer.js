@@ -13,6 +13,7 @@ export default function Footer() {
 
   return (
     <footer className={styles.footer}>
+      <div className={styles.flag} aria-hidden="true" />
       <Container className={styles.inner}>
         <p className={styles.signature}>{copy.footer.signature}</p>
         <div className={styles.bar}>

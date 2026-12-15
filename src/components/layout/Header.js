@@ -1,6 +1,6 @@
 import Container from "@/components/ui/Container";
 import Icon from "@/components/ui/Icon";
-import Seal from "@/components/ui/Seal";
+import NumberPlate from "@/components/ui/NumberPlate";
 import { features } from "@/config";
 import {
   CLOCK_TICK_MS,
@@ -19,13 +19,13 @@ function LocalClock() {
   const time = useLocalTime(profile.timeZone, CLOCK_TICK_MS);
   return (
     <time dateTime={time.dateTime} className={cx(Utility.meta, styles.clock)}>
-      <Icon name={IconName.Hourglass} />
+      <Icon name={IconName.Stopwatch} />
       {copy.localTime(time.label, profile.city)}
     </time>
   );
 }
 
-/** Wax-seal monogram, chapter navigation in roman numerals, clock and Lumos/Nox switch. */
+/** Number plate and name, sector navigation styled like a timing tower, clock and day/night switch. */
 export default function Header() {
   const activeId = useScrollSpy(NAV_SECTION_IDS);
 
@@ -33,7 +33,7 @@ export default function Header() {
     <header className={styles.header}>
       <Container className={styles.bar}>
         <a href={sectionHref(SectionId.Intro)} className={styles.brand}>
-          <Seal>{profile.initials}</Seal>
+          <NumberPlate>{profile.initials}</NumberPlate>
           <span className={styles.name}>{profile.name}</span>
           <span className={Utility.visuallyHidden}>{copy.homeSuffix}</span>
         </a>
@@ -49,9 +49,7 @@ export default function Header() {
                     className={cx(styles.link, isActive && styles.active)}
                     aria-current={isActive ? "location" : undefined}
                   >
-                    <span className={styles.numeral}>
-                      {sections[id].chapter}
-                    </span>
+                    <span className={styles.number}>{sections[id].number}</span>
                     {sections[id].label}
                   </a>
                 </li>

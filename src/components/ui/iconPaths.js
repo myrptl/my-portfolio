@@ -12,90 +12,59 @@ const rect = (x, y, width, height, rx = 1) => [
 ];
 
 export const iconPaths = Object.freeze({
-  [IconName.Wand]: [
-    path("M3.5 20.5L15 9"),
-    path("M13.5 10.5l1.5-1.5 1.5 1.5-1.5 1.5z"),
-    path("M18.5 2.5v3M18.5 8.5v1.5M15.5 5.5h1.5M20 5.5h1.5"),
+  [IconName.Helmet]: [
+    path("M3.5 15a8.5 8 0 0 1 17-1.5V17a2 2 0 0 1-2 2H9a5.5 5.5 0 0 1-5.5-4z"),
+    path("M11 10.5h9.3v3.5H12a1 1 0 0 1-1-1z"),
+    path("M6 16.5h4"),
   ],
-  [IconName.Scroll]: [
-    path("M7 4h11a2 2 0 0 1 2 2v1h-3"),
-    path("M17 6v11a3 3 0 0 1-3 3H6a2 2 0 0 1-2-2v-1h10v1a2 2 0 0 0 2 2"),
-    path("M7 4a2 2 0 0 0-2 2v11"),
-    path("M9 9h5M9 13h5"),
+  [IconName.SteeringWheel]: [
+    circle(12, 12, 9),
+    circle(12, 12, 2.5),
+    path("M3.5 10.5h6M14.5 10.5h6M12 14.5V21"),
   ],
-  [IconName.Book]: [
-    path("M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"),
-    path("M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5"),
-    path("M9 7.5h7"),
+  [IconName.Stopwatch]: [
+    circle(12, 13.5, 7.5),
+    path("M10 2.5h4M12 2.5V6M12 13.5l3-3M18.5 6.5L20 5"),
   ],
-  [IconName.Quill]: [
-    path("M20.5 3.5C12 4 7 9 6 17"),
-    path("M20.5 3.5C20 12 14 16.5 6 17"),
-    path("M6 17l-2.5 3.5"),
-    path("M10 13.5l3-1"),
+  [IconName.Trophy]: [
+    path("M7 4h10v5a5 5 0 0 1-10 0z"),
+    path("M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"),
+    path("M12 14v3.5"),
+    rect(8.5, 17.5, 7, 3.5, 0.5),
   ],
-  [IconName.Castle]: [
-    path("M3 21V9h2v2h2V9h2v12"),
-    path("M15 21V9h2v2h2V9h2v12"),
-    path("M9 21v-9l3-3 3 3v9"),
-    path("M11 21v-3a1 1 0 0 1 2 0v3"),
-    path("M2 21h20"),
-  ],
-  [IconName.Owl]: [
+  [IconName.Wrench]: [
     path(
-      "M5 5l2.5 2.5C9 6.5 10.5 6 12 6s3 .5 4.5 1.5L19 5c.5 6-.5 12-7 16C5.5 17 4.5 11 5 5z",
+      "M14.5 4a4.5 4.5 0 0 0 5.5 5.5L10 19.5a2.1 2.1 0 0 1-3-3l10-10A4.5 4.5 0 0 1 14.5 4z",
     ),
-    circle(9.3, 11, 1.8),
-    circle(14.7, 11, 1.8),
-    path("M11.3 14l.7 1.2.7-1.2"),
   ],
-  [IconName.Candle]: [
-    rect(9, 11, 6, 10, 1),
-    path(
-      "M12 2.5c1.6 2 2.2 3.2 2.2 4.3a2.2 2.2 0 0 1-4.4 0c0-1.1.6-2.3 2.2-4.3z",
-    ),
-    path("M12 9v2"),
+  [IconName.Gauge]: [
+    path("M3.5 17a8.5 8.5 0 1 1 17 0"),
+    path("M12 17l4.5-5"),
+    circle(12, 17, 1.3),
+    path("M6.2 11.5l1.1.7M12 7.8v1.3M17.8 11.5l-1.1.7"),
   ],
-  [IconName.Moon]: [
-    path("M20 14.5A8.5 8.5 0 1 1 9.5 4a6.75 6.75 0 0 0 10.5 10.5z"),
-    path("M17 3.5v2M16 4.5h2"),
+  [IconName.Headset]: [
+    path("M4 14.5V12a8 8 0 0 1 16 0v2.5"),
+    rect(3, 14, 4, 6, 1.5),
+    rect(17, 14, 4, 6, 1.5),
+    path("M19 20a4 4 0 0 1-4 2.5h-2"),
   ],
-  [IconName.Hourglass]: [
-    path("M6.5 3h11M6.5 21h11"),
-    path("M8 3c0 5 8 5 8 9s-8 4-8 9"),
-    path("M16 3c0 5-8 5-8 9s8 4 8 9"),
-    path("M10 18.5h4"),
+  [IconName.StartLights]: [
+    rect(2.5, 8, 19, 8, 2),
+    circle(7, 12, 1.6),
+    circle(12, 12, 1.6),
+    circle(17, 12, 1.6),
+    path("M12 3.5V8M12 16v4.5"),
   ],
-  [IconName.Star]: [
-    path("M12 3l1.9 7.1L21 12l-7.1 1.9L12 21l-1.9-7.1L3 12l7.1-1.9z"),
+  [IconName.Tyre]: [
+    circle(12, 12, 9),
+    circle(12, 12, 4),
+    path("M12 3v5M12 16v5M3 12h5M16 12h5"),
   ],
   [IconName.Bolt]: [path("M13.5 2L5.5 13h6l-1 9 8-12h-6z")],
-  [IconName.Cauldron]: [
-    path("M3.5 9h17"),
-    path("M5 9c0 6 3 10.5 7 10.5S19 15 19 9"),
-    path("M8 19l-1 2.5M16 19l1 2.5"),
-    circle(10, 5.5, 1.2),
-    circle(14, 4, 1),
-  ],
-  [IconName.CrystalBall]: [
-    circle(12, 10.5, 7),
-    path("M7.5 21h9"),
-    path("M8.5 16.5l-1.5 4.5M15.5 16.5l1.5 4.5"),
-    path("M9 8.5a3.2 3.2 0 0 1 3-2.5"),
-  ],
-  [IconName.Key]: [
-    circle(7.5, 16.5, 4),
-    path("M10.5 13.5L20.5 3.5"),
-    path("M17 7l2.5 2.5"),
-    path("M14.5 9.5l2 2"),
-  ],
-  [IconName.Map]: [
-    path("M3 6.5l6-2.5 6 2.5 6-2.5v13.5l-6 2.5-6-2.5-6 2.5z"),
-    path("M9 4v13.5M15 6.5V20"),
-  ],
   [IconName.Shield]: [
     path("M12 3l7.5 3v5.5c0 4.6-3.2 8.3-7.5 9.5-4.3-1.2-7.5-4.9-7.5-9.5V6z"),
-    path("M12 7.5v9M8.5 11h7"),
+    path("M9 12l2 2 4-4"),
   ],
   [IconName.Cloud]: [
     path(
@@ -116,11 +85,7 @@ export const iconPaths = Object.freeze({
     path("M12 21s-7-6-7-11.5a7 7 0 0 1 14 0C19 15 12 21 12 21z"),
     circle(12, 9.5, 2.5),
   ],
-  [IconName.Mail]: [
-    rect(3, 5, 18, 14, 2),
-    path("M3.5 6.5l8.5 6.5 8.5-6.5"),
-    circle(12, 15.5, 1.6),
-  ],
+  [IconName.Mail]: [rect(3, 5, 18, 14, 2), path("M3.5 6.5l8.5 6.5 8.5-6.5")],
   [IconName.GitHub]: [
     circle(6, 5.5, 2.25),
     circle(6, 18.5, 2.25),
@@ -140,8 +105,22 @@ export const iconPaths = Object.freeze({
     path("M7 10l5 5 5-5"),
     path("M4.5 20h15"),
   ],
+  [IconName.File]: [
+    path("M6 3h8l4 4v14H6z"),
+    path("M14 3v4h4"),
+    path("M9 12h6M9 16h4"),
+  ],
   [IconName.ArrowUpRight]: [path("M7 17L17 7"), path("M8.5 7H17v8.5")],
   [IconName.ArrowUp]: [path("M12 20V5"), path("M6 11l6-6 6 6")],
+  [IconName.Sun]: [
+    circle(12, 12, 4),
+    path(
+      "M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4",
+    ),
+  ],
+  [IconName.Moon]: [
+    path("M20 14.5A8.5 8.5 0 1 1 9.5 4a6.75 6.75 0 0 0 10.5 10.5z"),
+  ],
   [IconName.Runner]: [
     circle(14.5, 4.5, 2),
     path("M8 21l3-6 3 2.5V21"),
@@ -154,6 +133,11 @@ export const iconPaths = Object.freeze({
     path(
       "M12 3v5M15.3 10.4L20 9M14 14.3l2.8 4.2M10 14.3l-2.8 4.2M8.7 10.4L4 9",
     ),
+  ],
+  [IconName.Book]: [
+    path("M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"),
+    path("M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5"),
+    path("M9 7.5h7"),
   ],
   [IconName.Mountain]: [
     path("M2 20L9 7.5l4 6.5 2.5-3.5L22 20z"),

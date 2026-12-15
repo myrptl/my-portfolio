@@ -1,12 +1,12 @@
 import { IconName } from "../constants/icons.js";
 
-/** `discipline` is the themed name shown beside the plain title. */
+/** `part` is the racing name shown above the plain title, like a line on a setup sheet. */
 export const skills = Object.freeze([
   {
     id: "frontend",
-    discipline: "Charms",
+    part: "Chassis",
     title: "Frontend architecture",
-    icon: IconName.Wand,
+    icon: IconName.SteeringWheel,
     items: [
       "React.js",
       "Redux",
@@ -20,7 +20,7 @@ export const skills = Object.freeze([
   },
   {
     id: "cloud",
-    discipline: "Apparition",
+    part: "Power unit",
     title: "Cloud and full-stack",
     icon: IconName.Cloud,
     items: [
@@ -35,9 +35,9 @@ export const skills = Object.freeze([
   },
   {
     id: "ai-tools",
-    discipline: "Divination",
+    part: "Race engineering",
     title: "AI and tooling",
-    icon: IconName.CrystalBall,
+    icon: IconName.Headset,
     items: [
       "AWS Kiro (agentic engineering)",
       "Spec-driven development",
@@ -51,7 +51,7 @@ export const skills = Object.freeze([
   },
   {
     id: "performance-security",
-    discipline: "Defence against the dark arts",
+    part: "Scrutineering",
     title: "Performance and security",
     icon: IconName.Shield,
     items: [

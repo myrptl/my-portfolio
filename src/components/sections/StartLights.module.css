@@ -1,0 +1,85 @@
+@import "@/styles/breakpoints.css";
+
+.gantry {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-5);
+}
+
+.lights {
+  display: flex;
+  gap: var(--space-2);
+  padding: var(--space-2);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface);
+  border: var(--border-strong);
+}
+
+.light {
+  --i: 1;
+
+  width: var(--light-size);
+  height: var(--light-size);
+  border-radius: var(--radius-round);
+  background-color: var(--color-light-off);
+}
+
+.light:nth-child(2) {
+  --i: 2;
+}
+
+.light:nth-child(3) {
+  --i: 3;
+}
+
+.light:nth-child(4) {
+  --i: 4;
+}
+
+.light:nth-child(5) {
+  --i: 5;
+}
+
+.message {
+  color: var(--color-accent);
+}
+
+/*
+ * Light i switches on at i × step and stays on until every light goes out together,
+ * at (count × step) + hold. The message appears at that same moment.
+ * `forwards` (not `both`) keeps each light dark until its own moment arrives.
+ */
+@media (--motion-ok) {
+  .light {
+    animation: light-on
+      calc(
+        (var(--light-count) - var(--i)) * var(--light-step) + var(--light-hold)
+      )
+      steps(1, end) calc(var(--i) * var(--light-step)) forwards;
+  }
+
+  .message {
+    animation: lights-out var(--duration-base) var(--ease-out)
+      calc(var(--light-count) * var(--light-step) + var(--light-hold)) both;
+  }
+}
+
+@keyframes light-on {
+  from {
+    background-color: var(--color-red);
+    box-shadow: var(--light-glow);
+  }
+
+  to {
+    background-color: var(--color-light-off);
+    box-shadow: none;
+  }
+}
+
+@keyframes lights-out {
+  from {
+    opacity: 0;
+    transform: translateX(calc(var(--space-4) * -1));
+  }
+}

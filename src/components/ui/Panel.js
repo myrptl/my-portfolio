@@ -1,9 +1,9 @@
 import { cx } from "@/utils";
 import Icon from "./Icon";
-import styles from "./Folio.module.css";
+import styles from "./Panel.module.css";
 
-/** A bordered parchment page with a small-caps header line: title on the left, meta on the right. */
-export default function Folio({
+/** A timing-screen panel: a header strip with a title and right-hand meta, then content. */
+export default function Panel({
   as: Tag = "div",
   title,
   icon,
@@ -14,7 +14,7 @@ export default function Folio({
   ...rest
 }) {
   return (
-    <Tag className={cx(styles.folio, className)} {...rest}>
+    <Tag className={cx(styles.panel, className)} {...rest}>
       {(title || meta) && (
         <div className={styles.head}>
           {title && (

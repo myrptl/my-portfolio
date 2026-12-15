@@ -1,7 +1,7 @@
 import Section from "@/components/ui/Section";
 import { SectionId } from "@/constants";
 import { experience, projects } from "@/data";
-import { toRoman } from "@/utils";
+import { padNumber } from "@/utils";
 import ProjectRow from "./ProjectRow";
 import styles from "./Work.module.css";
 
@@ -15,7 +15,7 @@ export default function Work() {
           <ProjectRow
             key={project.id}
             project={project}
-            number={toRoman(index + 1)}
+            number={padNumber(index + 1)}
             role={rolesById[project.experienceId]}
           />
         ))}

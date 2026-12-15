@@ -4,28 +4,28 @@
   gap: var(--space-2);
   padding-block: 0 var(--space-7);
   padding-inline-start: var(--space-6);
-  border-inline-start: var(--border-gold);
+  border-inline-start: var(--border-strong);
 }
 
 .entry:last-child {
   padding-bottom: 0;
 }
 
-/* Timeline node: a four-point star. Hollow-looking for the past, accent-filled for the present. */
+/* Timeline node: a small chequered square. The current entry gets a solid yellow one. */
 .entry::before {
   content: "";
   position: absolute;
-  top: var(--space-1);
-  left: calc(var(--node-size) / -2 - var(--rule-width) / 2);
-  width: var(--node-size);
-  height: var(--node-size);
-  background-color: var(--color-gold);
-  clip-path: var(--shape-star);
-  transition: var(--transition-colors);
+  top: var(--space-2);
+  left: calc(var(--marker-size) / -2 - var(--rule-width) / 2);
+  width: var(--marker-size);
+  height: var(--marker-size);
+  background: var(--chequer-marker);
+  outline: var(--rule-width) solid var(--color-ink);
 }
 
 .current::before {
-  background-color: var(--color-accent);
+  background: var(--color-yellow);
+  outline-color: var(--color-yellow);
 }
 
 .top {
@@ -35,26 +35,27 @@
   gap: var(--space-2) var(--space-4);
 }
 
-.when {
+.top .when {
   color: var(--color-accent);
 }
 
-.status {
+.top .status {
   padding: 0 var(--space-2);
-  border: var(--border-accent);
   border-radius: var(--radius-sm);
-  color: var(--color-accent);
+  background-color: var(--color-yellow);
+  color: var(--color-on-yellow);
 }
 
 .title {
   font-size: var(--text-xl);
+  font-style: italic;
+  text-transform: uppercase;
 }
 
 .facts {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-1) var(--space-5);
-  font-style: italic;
   color: var(--color-muted);
 }
 

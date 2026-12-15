@@ -21,23 +21,22 @@
   }
 }
 
-/* Small-caps label for metadata: chapter numbers, dates, categories. */
+/* Timing-screen label: mono, uppercase, tracked. Muted but still 7:1+. */
 .meta {
-  font-family: var(--font-display);
+  font-family: var(--font-mono);
   font-size: var(--text-label);
-  font-weight: var(--weight-semibold);
   letter-spacing: var(--tracking-label);
   text-transform: uppercase;
   color: var(--color-muted);
 }
 
-/* A blinking ink caret, like a quill resting on the page. */
+/* A blinking block caret, like a live timing cursor. */
 .caret {
   display: inline-block;
   width: var(--caret-width);
-  height: 1.1em;
+  height: 1em;
   margin-inline-start: var(--space-1);
-  vertical-align: -0.15em;
+  vertical-align: -0.12em;
   background-color: var(--color-accent);
 }
 
@@ -53,22 +52,19 @@
   }
 }
 
-/* Scroll reveal: content surfaces like ink soaking into parchment.
+/* Scroll reveal: content slides in from the left like a car out of the pit lane.
    Only hidden when JS has opted the element in and motion is allowed. */
 @media (--motion-ok) {
   .reveal {
     opacity: 0;
-    filter: blur(var(--reveal-blur));
-    transform: translateY(var(--reveal-offset));
+    transform: translateX(calc(var(--reveal-offset) * -1));
     transition:
       opacity var(--duration-slow) var(--ease-out),
-      filter var(--duration-slow) var(--ease-out),
       transform var(--duration-slow) var(--ease-out);
   }
 
   .reveal.is-visible {
     opacity: 1;
-    filter: none;
     transform: none;
   }
 }

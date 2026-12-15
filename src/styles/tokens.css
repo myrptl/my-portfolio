@@ -3,67 +3,75 @@
  * Change the accent or a font here and the whole site follows.
  */
 :root {
-  /* Palette: parchment by day (the default). Text colours all pass 7:1 on --color-bg. */
-  --color-bg: #f4ead3;
-  --color-surface: #ebdcbb;
-  --color-ink: #2a1a0e;
-  --color-muted: #4e3a24;
-  --color-accent: #7b1e1e;
-  /* Gold is decorative only (seals, rules, sparkles). Never small text. */
-  --color-gold: #a67c2e;
-  --color-display: var(--color-accent);
+  /* Palette: night race (the default). Text colours all pass 7:1 on --color-bg. */
+  --color-bg: #0a0f24;
+  --color-surface: #121a38;
+  --color-ink: #f3f5fa;
+  --color-muted: #b9c1d6;
+  /* Text-safe highlight: yellow by night, deep red by day. */
+  --color-accent: #ffc906;
+  /* Livery colours for fills, stripes and large type only. */
+  --color-red: #ff4b55;
+  --color-yellow: #ffc906;
+  --color-on-yellow: #0a0f24;
+  --color-display: var(--color-ink);
+  --color-outline: var(--color-red);
 
   /* Derived from the palette, never set by hand. */
-  --color-line: color-mix(in srgb, var(--color-ink) 18%, var(--color-bg));
+  --color-line: color-mix(in srgb, var(--color-ink) 14%, var(--color-bg));
   --color-line-strong: color-mix(
     in srgb,
-    var(--color-ink) 38%,
+    var(--color-ink) 30%,
     var(--color-bg)
   );
   --color-accent-soft: color-mix(
     in srgb,
-    var(--color-accent) 10%,
+    var(--color-accent) 12%,
     var(--color-bg)
   );
-  --color-on-accent: var(--color-bg);
-  --color-selection: color-mix(in srgb, var(--color-gold) 35%, var(--color-bg));
-
-  /* Parchment grain: SVG noise tinted by the theme through a blend mode. */
-  --texture: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.25 0 0 0 0 0.12 0 0 0 0.09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  --vignette: radial-gradient(
-    ellipse at 50% 0%,
-    transparent 40%,
-    color-mix(in srgb, var(--color-ink) 9%, transparent) 100%
+  --color-red-soft: color-mix(in srgb, var(--color-red) 14%, var(--color-bg));
+  --color-light-off: color-mix(in srgb, var(--color-ink) 10%, var(--color-bg));
+  --color-selection: color-mix(
+    in srgb,
+    var(--color-yellow) 35%,
+    var(--color-bg)
   );
+  --color-streak: color-mix(in srgb, var(--color-ink) 5%, transparent);
 
   /* Type */
-  --font-display: "Cinzel", "Trajan Pro", "Times New Roman", serif;
-  --font-body: "EB Garamond", Garamond, "Iowan Old Style", Georgia, serif;
+  --font-display: "Titillium Web", "Arial Narrow", Arial, sans-serif;
+  --font-body: "Titillium Web", "Segoe UI", Arial, sans-serif;
+  --font-mono:
+    "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
 
-  --text-sm: 1rem;
-  --text-base: 1.1875rem;
-  --text-lg: 1.3125rem;
-  --text-xl: clamp(1.375rem, 1.2rem + 0.7vw, 1.75rem);
-  --text-2xl: clamp(1.75rem, 1.35rem + 1.7vw, 2.625rem);
-  --text-3xl: clamp(2.125rem, 1.4rem + 3vw, 3.75rem);
-  --text-display: clamp(3rem, 0.9rem + 8.4vw, 8.75rem);
-  --text-link-display: clamp(1.25rem, 0.6rem + 3.2vw, 2.625rem);
   --text-label: 0.8125rem;
+  --text-sm: 0.9375rem;
+  --text-base: 1.0625rem;
+  --text-lg: 1.25rem;
+  --text-xl: clamp(1.375rem, 1.2rem + 0.7vw, 1.75rem);
+  --text-2xl: clamp(1.75rem, 1.3rem + 1.8vw, 2.75rem);
+  --text-3xl: clamp(2.25rem, 1.4rem + 3.4vw, 4.25rem);
+  --text-display: clamp(3.5rem, 1rem + 10vw, 11rem);
+  --text-link-display: clamp(1.25rem, 0.6rem + 3.2vw, 2.625rem);
 
-  --weight-regular: 400;
   --weight-semibold: 600;
   --weight-bold: 700;
+  --weight-black: 900;
 
-  --leading-display: 0.95;
-  --leading-tight: 1.15;
-  --leading-snug: 1.35;
+  --leading-display: 0.86;
+  --leading-tight: 1.05;
+  --leading-snug: 1.3;
   --leading-body: 1.6;
 
-  --tracking-display: -0.01em;
-  --tracking-tight: 0;
-  --tracking-label: 0.14em;
+  --tracking-display: -0.02em;
+  --tracking-tight: -0.01em;
+  --tracking-label: 0.12em;
 
-  --measure: 62ch;
+  /* Racing italics: a forward lean on display type and badges. */
+  --skew: -10deg;
+  --skew-back: 10deg;
+
+  --measure: 64ch;
 
   /* Space */
   --space-1: 0.25rem;
@@ -80,63 +88,97 @@
   --section-space: clamp(var(--space-8), 9vw, var(--space-9));
 
   /* Layout */
-  --container-max: 84rem;
+  --container-max: 86rem;
   --grid-columns: 12;
   --grid-gap: var(--space-5);
   --grid-full: 1 / -1;
   --grid-label: 1 / span 4;
   --grid-content: 5 / -1;
   --grid-hero-main: 1 / span 7;
-  --grid-hero-side: 9 / -1;
+  --grid-hero-side: 8 / -1;
   --grid-two: repeat(2, minmax(0, 1fr));
 
   /* Lines, shapes, icons */
   --rule-width: 1px;
+  --bar-width: 4px;
   --border: var(--rule-width) solid var(--color-line);
   --border-strong: var(--rule-width) solid var(--color-line-strong);
-  --border-accent: var(--rule-width) solid var(--color-accent);
-  --border-gold: var(--rule-width) solid var(--color-gold);
-  /* Double rule on folios: an outer line plus an inset hairline. */
-  --folio-inset: 5px;
-  --folio-shadow:
-    inset 0 0 0 var(--folio-inset) var(--color-surface),
-    inset 0 0 0 calc(var(--folio-inset) + var(--rule-width)) var(--color-gold),
-    0 var(--space-2) var(--space-6)
-      color-mix(in srgb, var(--color-ink) 10%, transparent);
+  --bar-accent: var(--bar-width) solid var(--color-accent);
+  --bar-red: var(--bar-width) solid var(--color-red);
   --radius-sm: 3px;
+  --radius-md: 6px;
   --radius-round: 50%;
-  --marker-size: 0.45rem;
-  --node-size: 0.85rem;
-  --seal-size: 2.5rem;
-  --seal-size-lg: 5.5rem;
-  --seal-ring-sm: 3px;
-  --seal-ring-lg: 6px;
-  --shape-star: polygon(
-    50% 0,
-    62% 38%,
-    100% 50%,
-    62% 62%,
-    50% 100%,
-    38% 62%,
-    0 50%,
-    38% 38%
-  );
-  --marker-offset: 0.65em;
-  --indent-name: 0.5em;
+  --marker-size: 0.6rem;
   --icon-size: 1.15em;
-  --icon-stroke: 1.6;
-  --caret-width: 2px;
-  --underline-thickness: 1px;
+  --icon-stroke: 1.7;
+  --caret-width: 0.5em;
+  --underline-thickness: 2px;
+  --text-stroke: 2px;
+  --plate-size: 2.5rem;
+  --plate-size-lg: 5rem;
+  --badge-size: 2.75rem;
+  --marker-offset: 0.7em;
 
-  /* Footprint trail between sections. */
-  --footprint-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 12'%3E%3Cellipse cx='9' cy='6' rx='6.5' ry='3.4'/%3E%3Ccircle cx='18.5' cy='3' r='1.3'/%3E%3Ccircle cx='20' cy='5.4' r='1.4'/%3E%3Ccircle cx='19.7' cy='7.9' r='1.3'/%3E%3Ccircle cx='17.8' cy='9.8' r='1.1'/%3E%3C/svg%3E");
-  --footprint-width: 1.1rem;
-  --footprint-height: 0.55rem;
-  --footprint-gap: 2.6rem;
-  --footprint-row: 0.7rem;
-  --trail-height: 2.75rem;
+  /* Kerb divider: red and white blocks, angled like a track-side kerb. */
+  --kerb-height: 0.5rem;
+  --kerb-block: 1.5rem;
+  --kerb: repeating-linear-gradient(
+    115deg,
+    var(--color-red) 0 var(--kerb-block),
+    var(--color-ink) var(--kerb-block) calc(var(--kerb-block) * 2)
+  );
 
-  /* Spell console scrollback */
+  /* Header livery stripe: red, then a yellow flash. */
+  --livery-stripe: linear-gradient(
+    90deg,
+    var(--color-red) 0 70%,
+    var(--color-yellow) 70% 85%,
+    transparent 85%
+  );
+
+  /* Chequered flag pattern. */
+  --chequer-size: 0.75rem;
+  --chequer: repeating-conic-gradient(
+      var(--color-ink) 0 25%,
+      var(--color-bg) 0 50%
+    )
+    0 0 / calc(var(--chequer-size) * 2) calc(var(--chequer-size) * 2);
+
+  --chequer-marker: repeating-conic-gradient(
+      var(--color-ink) 0 25%,
+      var(--color-bg) 0 50%
+    )
+    0 0 / 50% 50%;
+
+  /* Hero speed streaks */
+  --streaks: repeating-linear-gradient(
+    100deg,
+    transparent 0 3.5rem,
+    var(--color-streak) 3.5rem 3.6rem
+  );
+  /* Two stripe periods along x: 2 × 3.6rem ÷ cos(10deg). Must match --streaks for a seamless loop. */
+  --streak-travel: 7.311rem;
+
+  /* Start lights */
+  /* Keep --light-count in sync with START_LIGHT_COUNT in constants/animation.js. */
+  --light-count: 5;
+  --light-size: clamp(1.4rem, 1rem + 1.6vw, 2.25rem);
+  --light-step: 0.55s;
+  --light-hold: 0.9s;
+  --light-glow: 0 0 var(--space-4)
+    color-mix(in srgb, var(--color-red) 70%, transparent);
+
+  /* Team radio level bars */
+  --radio-bar-width: 3px;
+  --radio-bar-height: 1rem;
+
+  /* Circuit map */
+  --circuit-height: clamp(10rem, 18vw, 14rem);
+  --circuit-stroke: 6;
+  --circuit-line: 1.5;
+  --circuit-dash: 1 2;
+
+  /* Team radio console scrollback */
   --console-height: 20rem;
 
   /* Focus */
@@ -151,14 +193,14 @@
 
   /* Motion */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --duration-fast: 160ms;
-  --duration-base: 320ms;
-  --duration-slow: 900ms;
-  --duration-blink: 1.1s;
-  --duration-walk: 18s;
-  --duration-step: 0.9s;
-  --reveal-offset: 1rem;
-  --reveal-blur: 6px;
+  --duration-fast: 140ms;
+  --duration-base: 280ms;
+  --duration-slow: 650ms;
+  --duration-blink: 0.9s;
+  --duration-kerb: 1.2s;
+  --duration-streaks: 0.9s;
+  --duration-radio: 0.8s;
+  --reveal-offset: 2.5rem;
   --transition-colors:
     color var(--duration-fast) var(--ease-out),
     background-color var(--duration-fast) var(--ease-out),
@@ -167,25 +209,21 @@
   /* Sticky header offset for anchor jumps. */
   --scroll-offset: 6.5rem;
 
-  color-scheme: light;
+  color-scheme: dark;
 }
 
-/* Night: midnight blue and candle gold. */
-[data-theme="dark"] {
-  --color-bg: #0e1222;
-  --color-surface: #161b30;
-  --color-ink: #f2e7cc;
-  --color-muted: #cbbd9a;
-  --color-accent: #e8c169;
-  --color-gold: #e8c169;
-  --color-display: var(--color-gold);
-  --color-on-accent: #0e1222;
-  --texture: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.9 0 0 0 0 0.8 0 0 0 0 0.5 0 0 0 0.035 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  --vignette: radial-gradient(
-    ellipse at 50% 0%,
-    color-mix(in srgb, var(--color-gold) 7%, transparent) 0%,
-    transparent 55%
-  );
+/* Day race: pit-lane white, navy ink, deep red highlights. */
+[data-theme="light"] {
+  --color-bg: #f2f3f7;
+  --color-surface: #e6e8ef;
+  --color-ink: #0a0f24;
+  --color-muted: #39435e;
+  --color-accent: #9a0e18;
+  --color-red: #d71920;
+  --color-yellow: #ffc906;
+  --color-display: var(--color-ink);
+  --color-outline: var(--color-red);
+  --color-streak: color-mix(in srgb, var(--color-ink) 4%, transparent);
 
-  color-scheme: dark;
+  color-scheme: light;
 }

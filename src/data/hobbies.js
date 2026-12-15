@@ -1,41 +1,43 @@
 import { IconName } from "../constants/icons.js";
 
-/** `aside` is the playful line; `name` is the plain hobby. Edit freely. */
+/** `aside` is the playful line; `name` is the plain hobby. `featured` gets the wide livery card. */
 export const hobbies = Object.freeze([
+  {
+    id: "f1",
+    name: "Formula 1",
+    aside:
+      "Red Bull through and through, and Max Verstappen is my driver. Race weekends are blocked in my calendar.",
+    icon: IconName.RaceFlag,
+    featured: true,
+  },
   {
     id: "marathons",
     name: "Marathon running",
-    aside: "An endurance charm, cast one kilometre at a time.",
+    aside: "Long stints, steady pace, no pit stops.",
     icon: IconName.Runner,
   },
   {
     id: "football",
     name: "Football",
-    aside: "Quidditch for the rest of us. No brooms, same passion.",
+    aside: "The other weekend sport I never miss.",
     icon: IconName.Football,
   },
   {
     id: "reading",
     name: "Reading",
-    aside: "The library is always open, and nothing is restricted.",
+    aside: "Where I go between race weekends.",
     icon: IconName.Book,
   },
   {
     id: "hiking",
     name: "Hiking",
-    aside: "Off the castle grounds and up whatever trail is nearest.",
+    aside: "All the elevation change of Eau Rouge, at a gentler speed.",
     icon: IconName.Mountain,
   },
   {
     id: "chess",
     name: "Chess",
-    aside: "Wizard's chess, minus the smashed pieces.",
+    aside: "Strategy calls, one move at a time. Like an undercut, but slower.",
     icon: IconName.ChessPawn,
-  },
-  {
-    id: "f1",
-    name: "Formula 1",
-    aside: "The closest thing to a racing broom on four wheels.",
-    icon: IconName.RaceFlag,
   },
 ]);
