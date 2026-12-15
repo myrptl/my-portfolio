@@ -38,9 +38,10 @@ const listed = [
     call: "projects",
     effect: "race wins",
     run: () =>
-      projects.map((project) =>
-        line(`${project.name}: ${project.kind}, for ${project.client}.`),
-      ),
+      projects.map((project) => ({
+        text: `${project.name}: ${project.kind}, for ${project.client}.`,
+        href: project.url,
+      })),
   },
   {
     call: "experience",

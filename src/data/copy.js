@@ -26,6 +26,8 @@ export const copy = Object.freeze({
   },
   project: {
     round: (number) => `Round ${number}`,
+    independent: "Independent project",
+    visit: "Visit the live site",
     problem: "The problem",
     built: "What I built",
     stack: "Car setup",
