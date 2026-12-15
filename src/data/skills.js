@@ -1,0 +1,55 @@
+export const skills = Object.freeze([
+  {
+    id: "frontend",
+    title: "Frontend architecture",
+    items: [
+      "React.js",
+      "Redux",
+      "JavaScript (ES6+)",
+      "State management",
+      "Reusable component design",
+      "Responsive UI",
+      "Axios",
+      "Webpack",
+    ],
+  },
+  {
+    id: "cloud",
+    title: "Cloud and full-stack",
+    items: [
+      "AWS DynamoDB",
+      "AWS S3",
+      "AWS CloudWatch",
+      "AWS EC2",
+      "AWS RDS",
+      "AWS API Gateway",
+      "REST API design",
+    ],
+  },
+  {
+    id: "ai-tools",
+    title: "AI and tooling",
+    items: [
+      "AWS Kiro (agentic engineering)",
+      "Spec-driven development",
+      "MCP integration",
+      "Prompt and context engineering",
+      "Steering files, agent memory",
+      "Git",
+      "Agile Scrum",
+      "CI/CD exposure",
+    ],
+  },
+  {
+    id: "performance-security",
+    title: "Performance and security",
+    items: [
+      "UI performance tuning",
+      "Lighthouse optimisation",
+      "VAPT remediation",
+      "CSP",
+      "Dependency scanning",
+      "Debugging",
+    ],
+  },
+]);

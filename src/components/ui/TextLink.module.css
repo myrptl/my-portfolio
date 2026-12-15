@@ -1,0 +1,56 @@
+@import "@/styles/breakpoints.css";
+
+.link {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 100% var(--underline-thickness);
+  padding-bottom: var(--rule-width);
+  transition:
+    background-size var(--duration-base) var(--ease-out),
+    var(--transition-colors);
+}
+
+/* The underline draws in from the left on hover. */
+.reveal {
+  background-size: 0 var(--underline-thickness);
+}
+
+@media (--hover) {
+  .link:hover {
+    color: var(--color-accent);
+  }
+
+  .reveal:hover {
+    background-size: 100% var(--underline-thickness);
+  }
+}
+
+.link:focus-visible {
+  background-size: 100% var(--underline-thickness);
+}
+
+.display {
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-tight);
+  overflow-wrap: anywhere;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+}
+
+.arrow {
+  display: inline-block;
+  margin-inline-start: var(--space-2);
+  transition: transform var(--duration-base) var(--ease-out);
+}
+
+@media (--hover) {
+  .link:hover .arrow {
+    transform: translate(var(--space-1), calc(var(--space-1) * -1));
+  }
+}

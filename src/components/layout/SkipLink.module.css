@@ -1,0 +1,16 @@
+.skip {
+  position: fixed;
+  top: var(--space-3);
+  left: var(--space-3);
+  z-index: var(--z-skip-link);
+  padding: var(--space-2) var(--space-4);
+  background-color: var(--color-ink);
+  color: var(--color-paper);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  transform: translateY(calc(-100% - var(--space-6)));
+}
+
+.skip:focus-visible {
+  transform: none;
+}

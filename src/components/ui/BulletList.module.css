@@ -1,0 +1,16 @@
+.list {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.item {
+  position: relative;
+  padding-inline-start: var(--space-5);
+}
+
+.item::before {
+  content: "–";
+  position: absolute;
+  left: 0;
+  color: var(--color-accent);
+}

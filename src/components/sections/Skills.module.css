@@ -1,0 +1,33 @@
+@import "@/styles/breakpoints.css";
+
+.groups {
+  display: grid;
+  gap: var(--space-7) var(--grid-gap);
+}
+
+.group {
+  display: grid;
+  gap: var(--space-4);
+  align-content: start;
+}
+
+.title {
+  font-size: var(--text-xl);
+}
+
+.item {
+  padding-block: var(--space-2);
+  border-bottom: var(--border-hairline);
+}
+
+@media (--bp-sm) {
+  .groups {
+    grid-template-columns: var(--grid-half);
+  }
+}
+
+@media (--bp-xl) {
+  .groups {
+    grid-template-columns: var(--grid-quarter);
+  }
+}

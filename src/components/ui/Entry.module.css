@@ -1,0 +1,66 @@
+@import "@/styles/breakpoints.css";
+
+.entry {
+  position: relative;
+  display: grid;
+  gap: var(--space-2);
+  padding-block: var(--space-6);
+  padding-inline-start: var(--space-5);
+  border-inline-start: var(--border-hairline);
+}
+
+.entry:first-child {
+  padding-top: 0;
+}
+
+/* Timeline marker. Filled with the accent for the current entry. */
+.entry::before {
+  content: "";
+  position: absolute;
+  top: calc(var(--space-6) + var(--space-1));
+  left: calc(var(--marker-size) / -2 - var(--rule-width) / 2);
+  width: var(--marker-size);
+  height: var(--marker-size);
+  border-radius: var(--radius-round);
+  border: var(--border-strong);
+  background-color: var(--color-paper);
+}
+
+.entry:first-child::before {
+  top: var(--space-1);
+}
+
+.current::before {
+  border-color: var(--color-accent);
+  background-color: var(--color-accent);
+}
+
+.title {
+  font-size: var(--text-xl);
+}
+
+.subtitle {
+  color: var(--color-ink-muted);
+}
+
+.details {
+  margin-top: var(--space-3);
+  max-width: var(--measure);
+}
+
+@media (--bp-lg) {
+  .entry {
+    grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
+    column-gap: var(--grid-gap);
+    padding-inline-start: var(--space-6);
+  }
+
+  .meta {
+    grid-column: var(--grid-entry-meta);
+    padding-top: var(--space-2);
+  }
+
+  .main {
+    grid-column: var(--grid-entry-main);
+  }
+}

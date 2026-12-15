@@ -1,0 +1,76 @@
+@import "@/styles/breakpoints.css";
+
+.row {
+  padding-block: var(--space-6) var(--space-7);
+  border-top: var(--border-hairline);
+}
+
+.row:first-child {
+  padding-top: 0;
+  border-top: none;
+}
+
+.head {
+  display: grid;
+  gap: var(--space-2);
+  margin-bottom: var(--space-6);
+}
+
+.number {
+  color: var(--color-accent);
+}
+
+.name {
+  font-size: var(--text-3xl);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-display);
+  transition: transform var(--duration-slow) var(--ease-out);
+}
+
+.byline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-5);
+}
+
+.details {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.block {
+  display: grid;
+  gap: var(--space-3);
+  align-content: start;
+}
+
+.text {
+  max-width: var(--measure);
+}
+
+.outcome {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  line-height: var(--leading-snug);
+  padding-inline-start: var(--space-4);
+  border-inline-start: var(--rule-width) solid var(--color-accent);
+}
+
+@media (--bp-lg) {
+  .details {
+    grid-template-columns: var(--grid-half);
+    column-gap: var(--space-7);
+  }
+
+  .wide {
+    grid-column: var(--grid-full);
+  }
+}
+
+/* Hover: the title slides a step and goes italic, like a marked-up proof. */
+@media (--hover) and (--motion-ok) {
+  .row:hover .name {
+    transform: translateX(var(--space-4));
+    font-style: italic;
+  }
+}

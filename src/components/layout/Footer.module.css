@@ -1,0 +1,27 @@
+@import "@/styles/breakpoints.css";
+
+.footer {
+  border-top: var(--border-strong);
+  padding-block: var(--space-6) var(--space-7);
+}
+
+.colophon {
+  grid-column: var(--grid-full);
+}
+
+.end {
+  grid-column: var(--grid-full);
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+@media (--bp-md) {
+  .colophon {
+    grid-column: var(--grid-label);
+  }
+
+  .end {
+    grid-column: var(--grid-content);
+  }
+}

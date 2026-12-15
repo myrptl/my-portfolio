@@ -1,0 +1,130 @@
+/*
+ * Design tokens. The only file with raw colours, fonts and sizes.
+ * Change the accent or the display face here and the whole site follows.
+ */
+:root {
+  /* Palette: paper, ink, one accent. */
+  --color-paper: #f1ece2;
+  --color-ink: #1c1a17;
+  --color-accent: #b4441f;
+
+  /* Derived from the palette, never set by hand. */
+  --color-ink-muted: color-mix(
+    in srgb,
+    var(--color-ink) 72%,
+    var(--color-paper)
+  );
+  --color-rule: color-mix(in srgb, var(--color-ink) 22%, var(--color-paper));
+  --color-rule-strong: var(--color-ink);
+  --color-selection: color-mix(
+    in srgb,
+    var(--color-accent) 25%,
+    var(--color-paper)
+  );
+
+  /* Type */
+  --font-display: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+  --font-body: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+  --font-mono:
+    "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1.0625rem;
+  --text-lg: 1.25rem;
+  --text-xl: clamp(1.5rem, 1.2rem + 1.2vw, 2.125rem);
+  --text-2xl: clamp(2rem, 1.4rem + 2.6vw, 3.5rem);
+  --text-3xl: clamp(2.5rem, 1.4rem + 4.6vw, 5.5rem);
+  --text-display: clamp(4rem, 1rem + 13vw, 13.5rem);
+
+  --weight-regular: 400;
+  --weight-semibold: 600;
+
+  --leading-display: 0.88;
+  --leading-tight: 1.1;
+  --leading-snug: 1.3;
+  --leading-body: 1.6;
+
+  --tracking-display: -0.035em;
+  --tracking-tight: -0.015em;
+  --tracking-mono: 0.06em;
+
+  --measure: 62ch;
+  --measure-narrow: 24ch;
+  --indent-name: 0.6em;
+  --indent-name-wide: 1.4em;
+
+  /* Space */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+  --space-9: 7rem;
+  --space-10: 10rem;
+
+  --gutter: clamp(var(--space-4), 4vw, var(--space-7));
+  --section-space: clamp(var(--space-8), 10vw, var(--space-10));
+
+  /* Layout */
+  --container-max: 92rem;
+  --rail-width: 13rem;
+  --grid-columns: 12;
+  --grid-gap: var(--space-5);
+  --grid-label: 1 / span 4;
+  --grid-content: 5 / -1;
+  --grid-nav: 4 / -3;
+  --grid-full: 1 / -1;
+  --grid-brand: 1 / span 3;
+  --grid-toggle: -3 / -1;
+  --grid-entry-meta: 1 / span 3;
+  --grid-entry-main: 4 / -1;
+  --grid-half: repeat(2, minmax(0, 1fr));
+  --grid-quarter: repeat(4, minmax(0, 1fr));
+
+  /* Lines and shapes */
+  --border-hairline: 1px solid var(--color-rule);
+  --border-strong: 1px solid var(--color-rule-strong);
+  --rule-width: 1px;
+  --underline-thickness: 1px;
+  --underline-offset: 0.18em;
+  --marker-size: 0.5rem;
+  --radius-none: 0;
+  --radius-round: 50%;
+
+  /* Focus */
+  --focus-ring: 2px solid var(--color-accent);
+  --focus-offset: 3px;
+
+  /* Depth */
+  --z-base: 0;
+  --z-header: 10;
+  --z-skip-link: 20;
+  --z-toast: 30;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 160ms;
+  --duration-base: 320ms;
+  --duration-slow: 600ms;
+  --transition-colors:
+    color var(--duration-fast) var(--ease-out),
+    background-color var(--duration-fast) var(--ease-out);
+
+  /* Sticky header offset for anchor jumps. */
+  --scroll-offset: var(--space-9);
+
+  color-scheme: light;
+}
+
+/* Dark theme: the same three roles, re-inked. Everything else derives from them. */
+[data-theme="dark"] {
+  --color-paper: #171512;
+  --color-ink: #e9e3d6;
+  --color-accent: #e0764f;
+
+  color-scheme: dark;
+}

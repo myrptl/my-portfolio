@@ -1,0 +1,26 @@
+@import "@/styles/breakpoints.css";
+
+.section {
+  padding-block: var(--section-space);
+  border-top: var(--border-strong);
+}
+
+.heading {
+  grid-column: var(--grid-full);
+  margin-bottom: var(--space-6);
+}
+
+.body {
+  grid-column: var(--grid-full);
+}
+
+@media (--bp-md) {
+  .heading {
+    grid-column: var(--grid-label);
+    margin-bottom: 0;
+  }
+
+  .body {
+    grid-column: var(--grid-content);
+  }
+}
