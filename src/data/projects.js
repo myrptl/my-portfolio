@@ -1,4 +1,7 @@
-/** `experienceId` links a project to its role in experience.js, so dates and company live in one place. */
+/**
+ * `experienceId` links a project to its role in experience.js, so dates and company live in one place.
+ * Independent projects have no `experienceId`; they show `url` as a live-site link instead.
+ */
 export const projects = Object.freeze([
   {
     id: "mpower",
@@ -25,6 +28,22 @@ export const projects = Object.freeze([
     ],
     outcome:
       "Agent-assisted development on this codebase cut delivery time by 35–40%.",
+  },
+  {
+    id: "dharmesh-engineering",
+    name: "Dharmesh Engineering",
+    kind: "Company website",
+    client: "Dharmesh Engineering, Bilimora, Gujarat",
+    url: "https://www.dharmeshengineering.com/",
+    problem:
+      "A family-run precision machining business, making custom brass fittings and CNC-turned parts since 1999, needed a site that shows buyers exactly what it can make so they send a drawing and ask for a quote.",
+    built: [
+      "A single-page site with Home, About, Capabilities, Workshop and Contact sections, and a quote call to action in the header.",
+      "The company story as a timeline: conventional lathes in 1999, exports to Australia from 2014, the first CNC machine in 2016, three CNC turning machines today.",
+      "Capability pages a buyer can check against a drawing: machining operations, materials, thread standards (BSP, metric, UNF, NPT and more) and typical part sizes.",
+      "A workshop inventory listing each CNC machine and the conventional equipment, plus page titles and descriptions written for search.",
+    ],
+    stack: ["React", "Vite", "CSS"],
   },
   {
     id: "juggernaut-books",

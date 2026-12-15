@@ -15,6 +15,10 @@ export const copy = Object.freeze({
     toLight: "Lumos: switch to the parchment theme",
     toDark: "Nox: switch to the night theme",
   },
+  house: {
+    groupLabel: "House colours",
+    choose: (name) => `${name} colours`,
+  },
   intro: {
     kicker: "Senior Software Engineer · est. 2020",
     salutation: "Dear reader,",
@@ -24,6 +28,8 @@ export const copy = Object.freeze({
     registrationLabel: "Quick facts",
   },
   project: {
+    independent: "Independent project",
+    visit: "Visit the live site",
     folio: (numeral) => `Folio ${numeral}`,
     problem: "The problem",
     built: "What I built",
@@ -36,6 +42,9 @@ export const copy = Object.freeze({
   education: {
     certifications: "Certifications",
   },
+  hobbies: {
+    featured: "Favourite",
+  },
   contact: {
     lead: "If you have a frontend problem with vague requirements attached, send an owl. Email works just as well.",
     elsewhere: "Elsewhere",
@@ -45,7 +54,7 @@ export const copy = Object.freeze({
   spellbook: {
     title: "The spell console",
     heading: "Or cast a spell",
-    hint: "Your wand is ready. Try lumos, nox, accio resume, or help.",
+    hint: "Your wand is ready. Try lumos, nox, sorting hat, accio resume, or help.",
     inputLabel: "Spell to cast",
     logLabel: "Spell results",
     notFound: (spell) => `“${spell}” fizzles. Type help for the spells I know.`,

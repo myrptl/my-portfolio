@@ -80,7 +80,25 @@
   grid-area: tools;
   display: flex;
   align-items: center;
-  gap: var(--space-5);
+  gap: var(--space-3);
+}
+
+/* On narrow screens only the seal shows; the name stays readable to screen readers. */
+@media not all and (--bp-sm) {
+  .name {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+  }
+}
+
+@media (--bp-md) {
+  .tools {
+    gap: var(--space-5);
+  }
 }
 
 .clock {
@@ -93,17 +111,5 @@
 @media (--bp-xl) {
   .clock {
     display: inline-flex;
-  }
-}
-
-@media (--bp-lg) {
-  .bar {
-    grid-template-columns: auto minmax(0, 1fr) auto;
-    grid-template-areas: "brand nav tools";
-    column-gap: var(--space-6);
-  }
-
-  .nav {
-    justify-self: center;
   }
 }

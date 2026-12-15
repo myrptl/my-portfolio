@@ -3,6 +3,8 @@ export const SpellAction = Object.freeze({
   Clear: "clear",
   Light: "light",
   Dark: "dark",
+  // Switches to the spell's `house`, or a random one when it has none (the Sorting Hat).
+  House: "house",
 });
 
 export const SPELL_HISTORY_LIMIT = 30;

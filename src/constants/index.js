@@ -1,6 +1,7 @@
 export * from "./animation";
 export * from "./classNames";
 export * from "./fonts";
+export * from "./house";
 export * from "./icons";
 export * from "./links";
 export * from "./sections";

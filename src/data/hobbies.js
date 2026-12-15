@@ -1,7 +1,15 @@
 import { IconName } from "../constants/icons.js";
 
-/** `aside` is the playful line; `name` is the plain hobby. Edit freely. */
+/** `aside` is the playful line; `name` is the plain hobby. `featured` gets the wide card. Edit freely. */
 export const hobbies = Object.freeze([
+  {
+    id: "f1",
+    name: "Formula 1",
+    aside:
+      "Red Bull through and through, and Max Verstappen is my driver. The closest thing to a racing broom, and race weekends are blocked in my calendar.",
+    icon: IconName.RaceFlag,
+    featured: true,
+  },
   {
     id: "marathons",
     name: "Marathon running",
@@ -31,11 +39,5 @@ export const hobbies = Object.freeze([
     name: "Chess",
     aside: "Wizard's chess, minus the smashed pieces.",
     icon: IconName.ChessPawn,
-  },
-  {
-    id: "f1",
-    name: "Formula 1",
-    aside: "The closest thing to a racing broom on four wheels.",
-    icon: IconName.RaceFlag,
   },
 ]);

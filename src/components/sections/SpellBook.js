@@ -10,10 +10,16 @@ import {
   Theme,
   Utility,
 } from "@/constants";
-import { copy } from "@/data";
+import { copy, houses, housesById } from "@/data";
 import { findSpell } from "@/data/spells";
-import { useTheme } from "@/hooks";
+import { useHouse, useTheme } from "@/hooks";
 import styles from "./SpellBook.module.css";
+
+/** The Sorting Hat never keeps you where you are. */
+function pickOtherHouse(current) {
+  const options = houses.filter((option) => option.id !== current);
+  return options[Math.floor(Math.random() * options.length)].id;
+}
 
 const HISTORY_KEYS = { up: "ArrowUp", down: "ArrowDown" };
 
@@ -35,6 +41,7 @@ export default function SpellBook() {
   const [history, setHistory] = useState([]);
   const [cursor, setCursor] = useState(-1);
   const { setTheme } = useTheme();
+  const { house, setHouse } = useHouse();
   const logRef = useRef(null);
   const nextId = useRef(0);
 
@@ -58,8 +65,15 @@ export default function SpellBook() {
     if (spell?.action === SpellAction.Light) setTheme(Theme.Light);
     if (spell?.action === SpellAction.Dark) setTheme(Theme.Dark);
 
+    let context = {};
+    if (spell?.action === SpellAction.House) {
+      const chosen = spell.house ?? pickOtherHouse(house);
+      setHouse(chosen);
+      context = { house: housesById[chosen] };
+    }
+
     const output = spell
-      ? spell.run()
+      ? spell.run(context)
       : [{ text: copy.spellbook.notFound(input) }];
     nextId.current += 1;
     const id = nextId.current;

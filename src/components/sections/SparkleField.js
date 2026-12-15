@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import { MS_PER_SECOND, SPARKLE } from "@/constants";
-import { useMotionEnabled, useTheme } from "@/hooks";
+import { useHouse, useMotionEnabled, useTheme } from "@/hooks";
 import styles from "./SparkleField.module.css";
 
 const GOLD_VAR = "--color-gold";
@@ -37,6 +37,7 @@ export default function SparkleField() {
   const canvasRef = useRef(null);
   const motionEnabled = useMotionEnabled();
   const { theme } = useTheme();
+  const { house } = useHouse();
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -166,8 +167,8 @@ export default function SparkleField() {
       document.removeEventListener("visibilitychange", onVisibility);
       area.removeEventListener("pointermove", onMove);
     };
-    // Re-run on theme change so the canvas picks up the new gold.
-  }, [motionEnabled, theme]);
+    // Re-run on theme or house change so the canvas picks up the new metal colour.
+  }, [motionEnabled, theme, house]);
 
   return (
     <canvas ref={canvasRef} className={styles.canvas} aria-hidden="true" />

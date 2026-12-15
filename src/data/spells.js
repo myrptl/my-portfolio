@@ -4,6 +4,7 @@ import { formatDateRange } from "@/utils";
 import { education } from "./education";
 import { experience } from "./experience";
 import { hobbies } from "./hobbies";
+import { houses } from "./houses";
 import { profile } from "./profile";
 import { projects } from "./projects";
 import { skills } from "./skills";
@@ -13,6 +14,7 @@ import { activeSocials } from "./socials";
  * Spells for the console. Every answer is built from the other data files,
  * so editing a job or a skill updates the console too.
  * A spell returns lines ({ text, href?, download? }) and may also trigger an action.
+ * House spells receive the chosen house: run({ house }).
  */
 const line = (text) => ({ text });
 const emailLine = {
@@ -39,9 +41,10 @@ const listed = [
     incantation: "accio projects",
     effect: "summon what I have built",
     run: () =>
-      projects.map((project) =>
-        line(`${project.name}: ${project.kind}, for ${project.client}.`),
-      ),
+      projects.map((project) => ({
+        text: `${project.name}: ${project.kind}, for ${project.client}.`,
+        href: project.url,
+      })),
   },
   {
     incantation: "accio experience",
@@ -105,11 +108,28 @@ const listed = [
     run: () => [line("The candles dim.")],
   },
   {
+    incantation: "sorting hat",
+    effect: "let the hat pick your house colours",
+    action: SpellAction.House,
+    run: ({ house }) => [
+      line(`Hmm, difficult. Very difficult… ${house.name}!`),
+      line(house.trait),
+    ],
+  },
+  {
     incantation: "obliviate",
     effect: "clear the console",
     action: SpellAction.Clear,
   },
 ];
+
+// Typing a house name switches to its colours. Not listed in help; the hat is.
+const houseSpells = houses.map((house) => ({
+  incantation: house.id,
+  action: SpellAction.House,
+  house: house.id,
+  run: () => [line(`Colours changed to ${house.name}.`), line(house.trait)],
+}));
 
 // Not listed in help.
 const hidden = [
@@ -140,10 +160,15 @@ const aliases = {
   "accio cv": "accio resume",
   "accio résumé": "accio resume",
   clear: "obliviate",
+  "sorting hat?": "sorting hat",
+  hat: "sorting hat",
 };
 
 const byIncantation = Object.fromEntries(
-  [...listed, ...hidden].map((spell) => [spell.incantation, spell]),
+  [...listed, ...houseSpells, ...hidden].map((spell) => [
+    spell.incantation,
+    spell,
+  ]),
 );
 
 /** Finds a spell by what the visitor typed, ignoring case and extra spaces. */

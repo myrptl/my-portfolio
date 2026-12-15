@@ -2,6 +2,7 @@ import BulletList from "@/components/ui/BulletList";
 import Folio from "@/components/ui/Folio";
 import Icon from "@/components/ui/Icon";
 import TagList from "@/components/ui/TagList";
+import TextLink from "@/components/ui/TextLink";
 import { IconName, Utility } from "@/constants";
 import { copy } from "@/data";
 import { cx, formatDateRange } from "@/utils";
@@ -30,7 +31,11 @@ export default function ProjectRow({ project, number, role }) {
         aria-labelledby={headingId}
         title={copy.project.folio(number)}
         icon={IconName.Scroll}
-        meta={formatDateRange(role.start, role.end)}
+        meta={
+          role
+            ? formatDateRange(role.start, role.end)
+            : copy.project.independent
+        }
       >
         <header className={styles.head}>
           <h3 id={headingId} className={styles.name}>
@@ -46,6 +51,11 @@ export default function ProjectRow({ project, number, role }) {
               {project.client}
             </li>
           </ul>
+          {project.url && (
+            <TextLink href={project.url} external className={styles.visit}>
+              {copy.project.visit}
+            </TextLink>
+          )}
         </header>
 
         <div className={styles.details}>

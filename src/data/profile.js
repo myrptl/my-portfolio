@@ -34,6 +34,7 @@ export const profile = Object.freeze({
     { label: "Years of practice", value: "6+" },
     { label: "Wand of choice", value: "React & Redux" },
     { label: "Familiar", value: "AWS Kiro" },
+    { label: "Charm efficiency", value: "35–40% faster delivery" },
     { label: "Resides in", value: "Gurugram, India" },
   ],
   resumeFileName: "Mayur_Patel_Resume.pdf",

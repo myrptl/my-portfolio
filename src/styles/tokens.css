@@ -9,7 +9,8 @@
   --color-ink: #2a1a0e;
   --color-muted: #4e3a24;
   --color-accent: #7b1e1e;
-  /* Gold is decorative only (seals, rules, sparkles). Never small text. */
+  /* "Gold" is the house metal: decorative only (seals, rules, sparkles), never small text.
+     The base palette is Gryffindor; other houses override accent and metal below. */
   --color-gold: #a67c2e;
   --color-display: var(--color-accent);
 
@@ -92,6 +93,7 @@
 
   /* Lines, shapes, icons */
   --rule-width: 1px;
+  --bar-width: 3px;
   --border: var(--rule-width) solid var(--color-line);
   --border-strong: var(--rule-width) solid var(--color-line-strong);
   --border-accent: var(--rule-width) solid var(--color-accent);
@@ -138,6 +140,15 @@
 
   /* Spell console scrollback */
   --console-height: 20rem;
+
+  /* House swatches in the switcher: fixed classic colours, the same in every theme. */
+  --swatch-gryffindor: linear-gradient(135deg, #740001 0 50%, #d3a625 50% 100%);
+  --swatch-slytherin: linear-gradient(135deg, #1a472a 0 50%, #aaaaaa 50% 100%);
+  --swatch-ravenclaw: linear-gradient(135deg, #0e1a40 0 50%, #946b2d 50% 100%);
+  --swatch-hufflepuff: linear-gradient(135deg, #ecb939 0 50%, #372e29 50% 100%);
+  --swatch-size: 1.375rem;
+  --swatch-ring: 2px;
+  --shape-shield: polygon(0 0, 100% 0, 100% 55%, 50% 100%, 0 55%);
 
   /* Focus */
   --focus-ring: 2px solid var(--color-accent);
@@ -188,4 +199,44 @@
   );
 
   color-scheme: dark;
+}
+
+/*
+ * Houses. Only the accent (text-safe, 7:1+) and the metal (decorative) change;
+ * everything else derives from them. Light rules first, then night rules,
+ * which win through higher specificity.
+ */
+[data-house="slytherin"] {
+  --color-accent: #1a4d2e;
+  --color-gold: #7c858c;
+}
+
+[data-house="ravenclaw"] {
+  --color-accent: #1e2f6b;
+  --color-gold: #946b2d;
+}
+
+[data-house="hufflepuff"] {
+  --color-accent: #5a4000;
+  --color-gold: #a07a00;
+}
+
+[data-theme="dark"][data-house="gryffindor"] {
+  --color-accent: #f2c14e;
+  --color-gold: #e0574a;
+}
+
+[data-theme="dark"][data-house="slytherin"] {
+  --color-accent: #7fd6a0;
+  --color-gold: #c3ccd4;
+}
+
+[data-theme="dark"][data-house="ravenclaw"] {
+  --color-accent: #9db8ff;
+  --color-gold: #cd9a5b;
+}
+
+[data-theme="dark"][data-house="hufflepuff"] {
+  --color-accent: #ffd447;
+  --color-gold: #e8c169;
 }

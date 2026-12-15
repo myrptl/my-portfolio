@@ -1,0 +1,68 @@
+@import "@/styles/breakpoints.css";
+
+.switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.current {
+  display: none;
+  margin-inline-end: var(--space-2);
+  font-family: var(--font-display);
+  font-size: var(--text-label);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.swatch {
+  display: inline-grid;
+  place-items: center;
+  padding: var(--space-1);
+  border-bottom: var(--swatch-ring) solid transparent;
+  transition: border-color var(--duration-fast) var(--ease-out);
+}
+
+/* The active house gets an accent bar under its shield. */
+.swatch[aria-pressed="true"] {
+  border-bottom-color: var(--color-accent);
+}
+
+/* A small heraldic shield, split diagonally into the house's two colours. */
+.shield {
+  display: block;
+  width: var(--swatch-size);
+  height: var(--swatch-size);
+  clip-path: var(--shape-shield);
+  transition: transform var(--duration-base) var(--ease-out);
+}
+
+.gryffindor {
+  background: var(--swatch-gryffindor);
+}
+
+.slytherin {
+  background: var(--swatch-slytherin);
+}
+
+.ravenclaw {
+  background: var(--swatch-ravenclaw);
+}
+
+.hufflepuff {
+  background: var(--swatch-hufflepuff);
+}
+
+@media (--hover) and (--motion-ok) {
+  .swatch:hover .shield {
+    transform: translateY(calc(var(--space-1) * -1));
+  }
+}
+
+@media (--bp-sm) {
+  .current {
+    display: inline;
+  }
+}

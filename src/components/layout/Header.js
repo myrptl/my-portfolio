@@ -12,6 +12,7 @@ import {
 import { copy, profile, sections } from "@/data";
 import { useLocalTime, useScrollSpy } from "@/hooks";
 import { cx, sectionHref } from "@/utils";
+import HouseSwitcher from "./HouseSwitcher";
 import ThemeToggle from "./ThemeToggle";
 import styles from "./Header.module.css";
 
@@ -62,6 +63,7 @@ export default function Header() {
 
         <div className={styles.tools}>
           {features.localClock && <LocalClock />}
+          {features.houseSwitcher && <HouseSwitcher />}
           {features.themeToggle && <ThemeToggle />}
         </div>
       </Container>

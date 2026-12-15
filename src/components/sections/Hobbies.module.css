@@ -49,8 +49,42 @@
   color: var(--color-muted);
 }
 
+/* The favourite spans both columns, with a filled badge and an accent bar. */
+.featured {
+  padding-inline: var(--space-4);
+  border-inline-start: var(--bar-width) solid var(--color-accent);
+  background-color: var(--color-accent-soft);
+}
+
+.featured .badge {
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+.featured .aside {
+  color: var(--color-ink);
+}
+
+.name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+}
+
+.name .tag {
+  padding: 0 var(--space-2);
+  border: var(--border-accent);
+  border-radius: var(--radius-sm);
+  color: var(--color-accent);
+}
+
 @media (--bp-md) {
   .list {
     grid-template-columns: var(--grid-two);
+  }
+
+  .featured {
+    grid-column: var(--grid-full);
   }
 }

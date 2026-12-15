@@ -28,6 +28,11 @@
   color: var(--color-muted);
 }
 
+.visit {
+  justify-self: start;
+  font-weight: var(--weight-semibold);
+}
+
 .fact {
   display: inline-flex;
   align-items: center;

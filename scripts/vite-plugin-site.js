@@ -1,6 +1,12 @@
 import { features } from "../src/config/features.js";
 import { FONT_PRELOADS } from "../src/constants/fonts.js";
 import {
+  DEFAULT_HOUSE,
+  HOUSE_ATTRIBUTE,
+  HOUSE_STORAGE_KEY,
+  House,
+} from "../src/constants/house.js";
+import {
   DEFAULT_THEME,
   THEME_ATTRIBUTE,
   THEME_STORAGE_KEY,
@@ -10,13 +16,27 @@ import {
 const meta = (attrs) => ({ tag: "meta", attrs, injectTo: "head" });
 const link = (attrs) => ({ tag: "link", attrs, injectTo: "head" });
 
-// Runs before first paint so the page never flashes the wrong theme.
-// With the toggle switched off, the stored choice is ignored and everyone gets DEFAULT_THEME.
-const themeScript = `(function(){var t=${JSON.stringify(DEFAULT_THEME)};try{var s=localStorage.getItem(${JSON.stringify(
-  THEME_STORAGE_KEY,
-)});if(${features.themeToggle}&&${JSON.stringify(Object.values(Theme))}.indexOf(s)>-1)t=s}catch(e){}document.documentElement.setAttribute(${JSON.stringify(
-  THEME_ATTRIBUTE,
-)},t)})();`;
+/*
+ * Runs before first paint so the page never flashes the wrong colours. For each setting it
+ * applies the stored choice if it is valid and the switch is enabled, else the default.
+ */
+const rootSettings = [
+  {
+    attribute: THEME_ATTRIBUTE,
+    key: THEME_STORAGE_KEY,
+    fallback: DEFAULT_THEME,
+    allowed: Object.values(Theme),
+    enabled: features.themeToggle,
+  },
+  {
+    attribute: HOUSE_ATTRIBUTE,
+    key: HOUSE_STORAGE_KEY,
+    fallback: DEFAULT_HOUSE,
+    allowed: Object.values(House),
+    enabled: features.houseSwitcher,
+  },
+];
+const themeScript = `(function(){var d=document.documentElement;${JSON.stringify(rootSettings)}.forEach(function(o){var v=o.fallback;try{var s=localStorage.getItem(o.key);if(o.enabled&&o.allowed.indexOf(s)>-1)v=s}catch(e){}d.setAttribute(o.attribute,v)})})();`;
 
 function personSchema(site) {
   return JSON.stringify({
