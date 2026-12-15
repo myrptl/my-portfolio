@@ -8,8 +8,7 @@ import {
   SITEMAP_FILE,
   SITE_LANG,
   SITE_LOCALE,
-  THEME_COLOR_DARK,
-  THEME_COLOR_LIGHT,
+  THEME_COLOR,
   TWITTER_CARD,
 } from "../constants/seo.js";
 import { profile } from "../data/profile.js";
@@ -34,7 +33,7 @@ export function createSiteConfig({ siteUrl }) {
       imageAlt: title,
     },
     twitterCard: TWITTER_CARD,
-    themeColor: { light: THEME_COLOR_LIGHT, dark: THEME_COLOR_DARK },
+    themeColor: THEME_COLOR,
     faviconPath: FAVICON_PATH,
     robotsFile: ROBOTS_FILE,
     sitemapFile: SITEMAP_FILE,

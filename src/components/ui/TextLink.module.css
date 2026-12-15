@@ -1,19 +1,33 @@
 @import "@/styles/breakpoints.css";
 
 .link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  max-width: 100%;
+  transition: var(--transition-colors);
+}
+
+.label {
   background-image: linear-gradient(currentColor, currentColor);
   background-repeat: no-repeat;
   background-position: 0 100%;
   background-size: 100% var(--underline-thickness);
-  padding-bottom: var(--rule-width);
-  transition:
-    background-size var(--duration-base) var(--ease-out),
-    var(--transition-colors);
+  transition: background-size var(--duration-base) var(--ease-out);
+  overflow-wrap: anywhere;
 }
 
-/* The underline draws in from the left on hover. */
-.reveal {
+.inline {
+  color: var(--color-accent);
+}
+
+/* The underline draws in from the left on hover or focus. */
+.reveal .label {
   background-size: 0 var(--underline-thickness);
+}
+
+.reveal:focus-visible .label {
+  background-size: 100% var(--underline-thickness);
 }
 
 @media (--hover) {
@@ -21,36 +35,26 @@
     color: var(--color-accent);
   }
 
-  .reveal:hover {
+  .reveal:hover .label {
     background-size: 100% var(--underline-thickness);
   }
-}
-
-.link:focus-visible {
-  background-size: 100% var(--underline-thickness);
 }
 
 .display {
   font-family: var(--font-display);
   font-size: var(--text-2xl);
-  line-height: var(--leading-tight);
+  font-weight: var(--weight-medium);
   letter-spacing: var(--tracking-tight);
-  overflow-wrap: anywhere;
+  line-height: var(--leading-tight);
 }
 
-.mono {
-  font-family: var(--font-mono);
-  font-size: var(--text-sm);
-}
-
-.arrow {
-  display: inline-block;
-  margin-inline-start: var(--space-2);
+.leading,
+.trailing {
   transition: transform var(--duration-base) var(--ease-out);
 }
 
 @media (--hover) {
-  .link:hover .arrow {
+  .link:hover .trailing {
     transform: translate(var(--space-1), calc(var(--space-1) * -1));
   }
 }

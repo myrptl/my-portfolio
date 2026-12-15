@@ -1,25 +1,43 @@
 import Container from "@/components/ui/Container";
-import MetaLabel from "@/components/ui/MetaLabel";
+import Icon from "@/components/ui/Icon";
 import { features } from "@/config";
-import { NAV_SECTION_IDS, SectionId } from "@/constants";
+import {
+  CLOCK_TICK_MS,
+  IconName,
+  NAV_SECTION_IDS,
+  PROMPT,
+  SectionId,
+  Utility,
+} from "@/constants";
 import { copy, profile, sections } from "@/data";
-import { useScrollSpy } from "@/hooks";
+import { useLocalTime, useScrollSpy } from "@/hooks";
 import { cx, sectionHref } from "@/utils";
 import ThemeToggle from "./ThemeToggle";
 import styles from "./Header.module.css";
 
+function LocalClock() {
+  const time = useLocalTime(profile.timeZone, CLOCK_TICK_MS);
+  return (
+    <time dateTime={time.dateTime} className={styles.clock}>
+      <Icon name={IconName.Clock} />
+      {copy.localTime(time.label, profile.city)}
+    </time>
+  );
+}
+
+/** A tmux-style status bar: session name, numbered windows, clock and theme switch. */
 export default function Header() {
   const activeId = useScrollSpy(NAV_SECTION_IDS);
 
   return (
     <header className={styles.header}>
       <Container className={styles.bar}>
-        <a
-          href={sectionHref(SectionId.Intro)}
-          className={styles.brand}
-          aria-label={copy.homeLabel}
-        >
-          {profile.name}
+        <a href={sectionHref(SectionId.Intro)} className={styles.brand}>
+          <Icon name={IconName.Terminal} />
+          <span>
+            <span className={styles.accent}>{PROMPT.user}</span>@{PROMPT.host}
+          </span>
+          <span className={Utility.visuallyHidden}>{copy.homeSuffix}</span>
         </a>
 
         <nav aria-label={copy.navLabel} className={styles.nav}>
@@ -33,10 +51,8 @@ export default function Header() {
                     className={cx(styles.link, isActive && styles.active)}
                     aria-current={isActive ? "location" : undefined}
                   >
-                    <MetaLabel className={styles.number}>
-                      {sections[id].number}
-                    </MetaLabel>
-                    <MetaLabel>{sections[id].label}</MetaLabel>
+                    <span className={styles.number}>{sections[id].number}</span>
+                    {sections[id].label}
                   </a>
                 </li>
               );
@@ -44,11 +60,10 @@ export default function Header() {
           </ul>
         </nav>
 
-        {features.darkMode && (
-          <div className={styles.toggle}>
-            <ThemeToggle />
-          </div>
-        )}
+        <div className={styles.tools}>
+          {features.localClock && <LocalClock />}
+          {features.themeToggle && <ThemeToggle />}
+        </div>
       </Container>
     </header>
   );

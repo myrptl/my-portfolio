@@ -1,58 +1,60 @@
 /*
  * Design tokens. The only file with raw colours, fonts and sizes.
- * Change the accent or the display face here and the whole site follows.
+ * Change the accent or a font here and the whole site follows.
  */
 :root {
-  /* Palette: paper, ink, one accent. */
-  --color-paper: #f1ece2;
-  --color-ink: #1c1a17;
-  --color-accent: #b4441f;
+  /* Palette (dark is the default theme). Text colours all pass 7:1 on --color-bg. */
+  --color-bg: #0b0f0c;
+  --color-surface: #121813;
+  --color-ink: #e6eee7;
+  --color-muted: #aebbb1;
+  --color-accent: #6cf59a;
 
   /* Derived from the palette, never set by hand. */
-  --color-ink-muted: color-mix(
+  --color-line: color-mix(in srgb, var(--color-ink) 16%, var(--color-bg));
+  --color-line-strong: color-mix(
     in srgb,
-    var(--color-ink) 72%,
-    var(--color-paper)
+    var(--color-ink) 32%,
+    var(--color-bg)
   );
-  --color-rule: color-mix(in srgb, var(--color-ink) 22%, var(--color-paper));
-  --color-rule-strong: var(--color-ink);
+  --color-accent-soft: color-mix(
+    in srgb,
+    var(--color-accent) 12%,
+    var(--color-bg)
+  );
+  --color-on-accent: var(--color-bg);
   --color-selection: color-mix(
     in srgb,
-    var(--color-accent) 25%,
-    var(--color-paper)
+    var(--color-accent) 30%,
+    var(--color-bg)
   );
 
   /* Type */
-  --font-display: "Instrument Serif", "Iowan Old Style", Georgia, serif;
-  --font-body: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
   --font-mono:
-    "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+    "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --font-display: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
 
-  --text-xs: 0.75rem;
   --text-sm: 0.875rem;
-  --text-base: 1.0625rem;
-  --text-lg: 1.25rem;
-  --text-xl: clamp(1.5rem, 1.2rem + 1.2vw, 2.125rem);
-  --text-2xl: clamp(2rem, 1.4rem + 2.6vw, 3.5rem);
-  --text-3xl: clamp(2.5rem, 1.4rem + 4.6vw, 5.5rem);
-  --text-display: clamp(4rem, 1rem + 13vw, 13.5rem);
+  --text-base: 1rem;
+  --text-xl: clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem);
+  --text-2xl: clamp(1.75rem, 1.3rem + 1.8vw, 2.75rem);
+  --text-3xl: clamp(2.25rem, 1.4rem + 3.4vw, 4.25rem);
+  --text-display: clamp(3rem, 0.8rem + 9vw, 9.5rem);
 
   --weight-regular: 400;
-  --weight-semibold: 600;
+  --weight-medium: 500;
+  --weight-bold: 700;
 
-  --leading-display: 0.88;
-  --leading-tight: 1.1;
-  --leading-snug: 1.3;
-  --leading-body: 1.6;
+  --leading-display: 0.9;
+  --leading-tight: 1.15;
+  --leading-snug: 1.4;
+  --leading-body: 1.7;
 
-  --tracking-display: -0.035em;
-  --tracking-tight: -0.015em;
-  --tracking-mono: 0.06em;
+  --tracking-display: -0.045em;
+  --tracking-tight: -0.02em;
+  --tracking-label: 0.04em;
 
-  --measure: 62ch;
-  --measure-narrow: 24ch;
-  --indent-name: 0.6em;
-  --indent-name-wide: 1.4em;
+  --measure: 64ch;
 
   /* Space */
   --space-1: 0.25rem;
@@ -64,67 +66,80 @@
   --space-7: 3rem;
   --space-8: 4.5rem;
   --space-9: 7rem;
-  --space-10: 10rem;
 
   --gutter: clamp(var(--space-4), 4vw, var(--space-7));
-  --section-space: clamp(var(--space-8), 10vw, var(--space-10));
+  --section-space: clamp(var(--space-8), 9vw, var(--space-9));
 
   /* Layout */
-  --container-max: 92rem;
-  --rail-width: 13rem;
+  --container-max: 84rem;
   --grid-columns: 12;
   --grid-gap: var(--space-5);
+  --grid-full: 1 / -1;
   --grid-label: 1 / span 4;
   --grid-content: 5 / -1;
-  --grid-nav: 4 / -3;
-  --grid-full: 1 / -1;
-  --grid-brand: 1 / span 3;
-  --grid-toggle: -3 / -1;
-  --grid-entry-meta: 1 / span 3;
-  --grid-entry-main: 4 / -1;
-  --grid-half: repeat(2, minmax(0, 1fr));
-  --grid-quarter: repeat(4, minmax(0, 1fr));
+  --grid-hero-main: 1 / span 7;
+  --grid-hero-side: 9 / -1;
+  --grid-two: repeat(2, minmax(0, 1fr));
 
-  /* Lines and shapes */
-  --border-hairline: 1px solid var(--color-rule);
-  --border-strong: 1px solid var(--color-rule-strong);
+  /* Lines, shapes, icons */
   --rule-width: 1px;
+  --border: var(--rule-width) solid var(--color-line);
+  --border-strong: var(--rule-width) solid var(--color-line-strong);
+  --border-accent: var(--rule-width) solid var(--color-accent);
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --dot-size: 0.5rem;
+  --icon-size: 1.15em;
+  --icon-stroke: 1.75;
+  --caret-width: 0.55em;
   --underline-thickness: 1px;
-  --underline-offset: 0.18em;
-  --marker-size: 0.5rem;
-  --radius-none: 0;
-  --radius-round: 50%;
+  --text-stroke: 2px;
+
+  /* Wave divider: one tile of a sine line, used as a mask and tinted with the accent. */
+  --wave-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='12' viewBox='0 0 48 12'%3E%3Cpath d='M0 6 Q12 0 24 6 T48 6' fill='none' stroke='black' stroke-width='1.5'/%3E%3C/svg%3E");
+  --wave-tile-width: 3rem;
+  --wave-height: 0.75rem;
+
+  /* Hero ASCII wave band */
+  --wave-band-height: clamp(10rem, 22vw, 18rem);
+
+  /* Interactive terminal scrollback */
+  --terminal-height: 22rem;
 
   /* Focus */
   --focus-ring: 2px solid var(--color-accent);
   --focus-offset: 3px;
 
   /* Depth */
-  --z-base: 0;
   --z-header: 10;
   --z-skip-link: 20;
-  --z-toast: 30;
 
   /* Motion */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --duration-fast: 160ms;
   --duration-base: 320ms;
-  --duration-slow: 600ms;
+  --duration-slow: 700ms;
+  --duration-blink: 1.1s;
+  --duration-wave: 2.4s;
+  --reveal-offset: 1.5rem;
   --transition-colors:
     color var(--duration-fast) var(--ease-out),
-    background-color var(--duration-fast) var(--ease-out);
+    background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out);
 
   /* Sticky header offset for anchor jumps. */
-  --scroll-offset: var(--space-9);
-
-  color-scheme: light;
-}
-
-/* Dark theme: the same three roles, re-inked. Everything else derives from them. */
-[data-theme="dark"] {
-  --color-paper: #171512;
-  --color-ink: #e9e3d6;
-  --color-accent: #e0764f;
+  --scroll-offset: 6rem;
 
   color-scheme: dark;
+}
+
+[data-theme="light"] {
+  --color-bg: #eef2ec;
+  --color-surface: #e4e9e1;
+  --color-ink: #0d1510;
+  --color-muted: #3a473e;
+  --color-accent: #075229;
+  --color-on-accent: #eef2ec;
+
+  color-scheme: light;
 }

@@ -1,7 +1,7 @@
 import { Utility } from "@/constants";
 import { cx } from "@/utils";
 
-/** Small mono uppercase label for metadata: dates, numbers, categories. */
+/** Small mono label for metadata: dates, numbers, categories. */
 export default function MetaLabel({
   as: Tag = "span",
   className,

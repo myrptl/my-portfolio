@@ -21,12 +21,50 @@
   }
 }
 
+/* Small mono label for metadata. Muted, but still 7:1+ contrast. */
 .meta {
   font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  letter-spacing: var(--tracking-mono);
-  text-transform: uppercase;
-  color: var(--color-ink-muted);
+  font-size: var(--text-sm);
+  letter-spacing: var(--tracking-label);
+  color: var(--color-muted);
+}
+
+/* A blinking block cursor. */
+.caret {
+  display: inline-block;
+  width: var(--caret-width);
+  height: 1em;
+  margin-inline-start: var(--space-1);
+  vertical-align: -0.12em;
+  background-color: var(--color-accent);
+}
+
+@media (--motion-ok) {
+  .caret {
+    animation: blink var(--duration-blink) steps(1, end) infinite;
+  }
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* Scroll reveal. Only hidden when JS has opted the element in and motion is allowed. */
+@media (--motion-ok) {
+  .reveal {
+    opacity: 0;
+    transform: translateY(var(--reveal-offset));
+    transition:
+      opacity var(--duration-slow) var(--ease-out),
+      transform var(--duration-slow) var(--ease-out);
+  }
+
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 .visually-hidden {

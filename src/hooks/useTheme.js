@@ -1,34 +1,38 @@
-import { useEffect, useState } from "react";
+import { useCallback, useSyncExternalStore } from "react";
 import {
-  PREFERS_DARK_QUERY,
+  DEFAULT_THEME,
   THEME_ATTRIBUTE,
   THEME_STORAGE_KEY,
   Theme,
 } from "@/constants";
-import { readStorage, writeStorage } from "@/utils";
-import { useMediaQuery } from "./useMediaQuery";
+import { writeStorage } from "@/utils";
 
-const isTheme = (value) => Object.values(Theme).includes(value);
+/*
+ * The <html data-theme> attribute is the single source of truth. An inline script in
+ * index.html sets it before first paint, and every useTheme() caller stays in sync
+ * by watching that attribute.
+ */
+const root = () => document.documentElement;
 
-/** Follows the system theme until the visitor picks one, then remembers it. */
-export function useTheme() {
-  const prefersDark = useMediaQuery(PREFERS_DARK_QUERY);
-  const [chosen, setChosen] = useState(() => {
-    const stored = readStorage(THEME_STORAGE_KEY);
-    return isTheme(stored) ? stored : null;
+const subscribe = (onChange) => {
+  const observer = new MutationObserver(onChange);
+  observer.observe(root(), {
+    attributes: true,
+    attributeFilter: [THEME_ATTRIBUTE],
   });
+  return () => observer.disconnect();
+};
 
-  const theme = chosen ?? (prefersDark ? Theme.Dark : Theme.Light);
+const getTheme = () => root().getAttribute(THEME_ATTRIBUTE) ?? DEFAULT_THEME;
 
-  useEffect(() => {
-    document.documentElement.setAttribute(THEME_ATTRIBUTE, theme);
-  }, [theme]);
+export function useTheme() {
+  const theme = useSyncExternalStore(subscribe, getTheme);
 
-  const toggleTheme = () => {
-    const next = theme === Theme.Dark ? Theme.Light : Theme.Dark;
+  const toggleTheme = useCallback(() => {
+    const next = getTheme() === Theme.Dark ? Theme.Light : Theme.Dark;
     writeStorage(THEME_STORAGE_KEY, next);
-    setChosen(next);
-  };
+    root().setAttribute(THEME_ATTRIBUTE, next);
+  }, []);
 
   return { theme, toggleTheme };
 }

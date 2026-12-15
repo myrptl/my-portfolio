@@ -2,26 +2,31 @@
 
 .footer {
   border-top: var(--border-strong);
-  padding-block: var(--space-6) var(--space-7);
+  background-color: var(--color-surface);
+  transition: var(--transition-colors);
+}
+
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-6);
+  padding-block: var(--space-5);
 }
 
 .colophon {
-  grid-column: var(--grid-full);
+  order: 3;
+  flex-basis: 100%;
 }
 
-.end {
-  grid-column: var(--grid-full);
-  display: flex;
-  justify-content: space-between;
-  gap: var(--space-4);
+.top {
+  font-size: var(--text-sm);
 }
 
-@media (--bp-md) {
+@media (--bp-lg) {
   .colophon {
-    grid-column: var(--grid-label);
-  }
-
-  .end {
-    grid-column: var(--grid-content);
+    order: 0;
+    flex-basis: auto;
   }
 }

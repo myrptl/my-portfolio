@@ -7,20 +7,19 @@
 }
 
 .email {
-  display: inline-block;
   margin-bottom: var(--space-7);
 }
 
 .list {
   display: grid;
-  border-top: var(--border-hairline);
+  border-top: var(--border-strong);
 }
 
 .item {
   display: flex;
   justify-content: space-between;
-  align-items: baseline;
+  align-items: center;
   gap: var(--space-4);
   padding-block: var(--space-4);
-  border-bottom: var(--border-hairline);
+  border-bottom: var(--border-strong);
 }

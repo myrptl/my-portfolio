@@ -1,14 +1,19 @@
-import { EXTERNAL_LINK_REL, EXTERNAL_LINK_TARGET, Utility } from "@/constants";
+import {
+  EXTERNAL_LINK_REL,
+  EXTERNAL_LINK_TARGET,
+  IconName,
+  Utility,
+} from "@/constants";
 import { copy } from "@/data";
 import { cx } from "@/utils";
+import Icon from "./Icon";
 import styles from "./TextLink.module.css";
-
-const ARROW = "↗";
 
 /**
  * The one link component.
- * variant: "inline" (always underlined) | "reveal" (underline on hover)
- * size:    "body" | "mono" | "display"
+ * variant: "inline" (always underlined) | "reveal" (underline draws in on hover)
+ * size:    "body" | "display"
+ * icon:    optional leading icon name; external links get a trailing arrow.
  */
 export default function TextLink({
   href,
@@ -16,7 +21,8 @@ export default function TextLink({
   download,
   variant = "inline",
   size = "body",
-  arrow = false,
+  icon,
+  trailingIcon,
   className,
   children,
   ...rest
@@ -24,6 +30,8 @@ export default function TextLink({
   const externalProps = external
     ? { target: EXTERNAL_LINK_TARGET, rel: EXTERNAL_LINK_REL }
     : {};
+  const trailing =
+    trailingIcon ?? (external ? IconName.ArrowUpRight : undefined);
 
   return (
     <a
@@ -31,21 +39,18 @@ export default function TextLink({
       download={download}
       className={cx(
         styles.link,
-        variant === "reveal" && styles.reveal,
+        styles[variant],
         size !== "body" && styles[size],
         className,
       )}
       {...externalProps}
       {...rest}
     >
-      {children}
+      {icon && <Icon name={icon} className={styles.leading} />}
+      <span className={styles.label}>{children}</span>
+      {trailing && <Icon name={trailing} className={styles.trailing} />}
       {external && (
         <span className={Utility.visuallyHidden}> {copy.opensInNewTab}</span>
-      )}
-      {arrow && (
-        <span className={styles.arrow} aria-hidden="true">
-          {ARROW}
-        </span>
       )}
     </a>
   );

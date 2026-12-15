@@ -1,19 +1,48 @@
-import MetaLabel from "@/components/ui/MetaLabel";
-import TextLink from "@/components/ui/TextLink";
-import { CLOCK_TICK_MS, SectionId, Utility } from "@/constants";
-import { features } from "@/config";
-import { activeSocials, copy, profile } from "@/data";
-import { useLocalTime } from "@/hooks";
 import Container from "@/components/ui/Container";
+import Icon from "@/components/ui/Icon";
+import Prompt from "@/components/ui/Prompt";
+import TextLink from "@/components/ui/TextLink";
+import Window from "@/components/ui/Window";
+import { IconName, SectionId, TYPEWRITER, Utility } from "@/constants";
+import { activeSocials, copy, profile } from "@/data";
+import { useMotionEnabled, useTypewriter } from "@/hooks";
 import { cx } from "@/utils";
+import WaveField from "./WaveField";
 import styles from "./Intro.module.css";
 
-function LocalTime() {
-  const time = useLocalTime(profile.timeZone, CLOCK_TICK_MS);
+const NAME_ID = `${SectionId.Intro}-name`;
+
+function StatusLine() {
+  const motionEnabled = useMotionEnabled();
+  const line = useTypewriter(profile.statusLines, TYPEWRITER, motionEnabled);
+
+  // Decorative: the same facts are written out in full further down the page.
   return (
-    <MetaLabel as="time" dateTime={time.dateTime} className={styles.now}>
-      {copy.localTime(time.label, profile.city)}
-    </MetaLabel>
+    <p className={styles.status} aria-hidden="true">
+      <span className={styles.statusPrefix}>{copy.intro.statusPrefix}</span>{" "}
+      {line}
+      <span className={Utility.caret} />
+    </p>
+  );
+}
+
+function Readout() {
+  return (
+    <Window
+      as="aside"
+      title={copy.intro.readoutFile}
+      icon={IconName.File}
+      aria-label={copy.intro.readoutLabel}
+    >
+      <dl className={styles.readout}>
+        {profile.readout.map((row) => (
+          <div key={row.key} className={styles.readoutRow}>
+            <dt className={styles.readoutKey}>&quot;{row.key}&quot;:</dt>
+            <dd className={styles.readoutValue}>&quot;{row.value}&quot;</dd>
+          </div>
+        ))}
+      </dl>
+    </Window>
   );
 }
 
@@ -22,30 +51,26 @@ export default function Intro() {
     <section
       id={SectionId.Intro}
       className={styles.intro}
-      aria-labelledby={`${SectionId.Intro}-name`}
+      aria-labelledby={NAME_ID}
     >
-      <Container className={Utility.grid}>
-        <div className={styles.metaRow}>
-          <MetaLabel>{profile.role}</MetaLabel>
-          <MetaLabel>
-            {copy.intro.roleAt} {profile.company}
-          </MetaLabel>
-          <MetaLabel>{profile.location}</MetaLabel>
-          {features.localClock && <LocalTime />}
-        </div>
-
-        <h1 id={`${SectionId.Intro}-name`} className={styles.name}>
-          <span className={styles.nameLine}>{profile.givenName}</span>
-          <span className={cx(styles.nameLine, styles.nameOffset)}>
-            {profile.familyName}
-          </span>
-        </h1>
-
-        <MetaLabel as="p" className={styles.label}>
-          {copy.intro.aboutLabel}
-        </MetaLabel>
-
-        <div className={styles.body}>
+      <Container className={cx(Utility.grid, styles.inner)}>
+        <div className={styles.main}>
+          <Prompt command={copy.intro.command} />
+          <h1 id={NAME_ID} className={styles.name}>
+            <span className={styles.nameLine}>{profile.givenName}</span>
+            <span className={cx(styles.nameLine, styles.family)}>
+              {profile.familyName}
+            </span>
+          </h1>
+          <p className={styles.role}>
+            <Icon name={IconName.User} />
+            {profile.role} <span className={styles.at}>@</span>{" "}
+            {profile.company}
+            <span className={styles.divider} aria-hidden="true" />
+            <Icon name={IconName.MapPin} />
+            {profile.location}
+          </p>
+          <StatusLine />
           <p className={styles.positioning}>{profile.positioning}</p>
           <div className={styles.about}>
             {profile.about.map((paragraph) => (
@@ -58,8 +83,7 @@ export default function Intro() {
                 <TextLink
                   href={social.href}
                   external={social.external}
-                  size="mono"
-                  arrow={social.external}
+                  icon={social.icon}
                 >
                   {social.label}
                 </TextLink>
@@ -67,7 +91,11 @@ export default function Intro() {
             ))}
           </ul>
         </div>
+        <div className={styles.side}>
+          <Readout />
+        </div>
       </Container>
+      <WaveField />
     </section>
   );
 }

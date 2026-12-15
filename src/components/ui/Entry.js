@@ -1,26 +1,41 @@
 import { cx } from "@/utils";
+import Icon from "./Icon";
 import MetaLabel from "./MetaLabel";
 import styles from "./Entry.module.css";
 
-/** One row of a timeline: date on the left, title, subtitle and details on the right. */
+/**
+ * One row of a timeline: date and status on top, title, then icon-led facts and details.
+ * facts: [{ icon, text }]
+ */
 export default function Entry({
   when,
   dateTime,
+  status,
   title,
-  subtitle,
+  facts = [],
   current = false,
   children,
 }) {
   return (
     <li className={cx(styles.entry, current && styles.current)}>
-      <MetaLabel className={styles.meta}>
-        <time dateTime={dateTime}>{when}</time>
-      </MetaLabel>
-      <div className={styles.main}>
-        <h3 className={styles.title}>{title}</h3>
-        {subtitle && <p className={styles.subtitle}>{subtitle}</p>}
-        {children && <div className={styles.details}>{children}</div>}
+      <div className={styles.top}>
+        <MetaLabel className={styles.when}>
+          <time dateTime={dateTime}>{when}</time>
+        </MetaLabel>
+        {status && <MetaLabel className={styles.status}>{status}</MetaLabel>}
       </div>
+      <h3 className={styles.title}>{title}</h3>
+      {facts.length > 0 && (
+        <ul className={styles.facts}>
+          {facts.map((fact) => (
+            <li key={fact.text} className={styles.fact}>
+              <Icon name={fact.icon} />
+              {fact.text}
+            </li>
+          ))}
+        </ul>
+      )}
+      {children && <div className={styles.details}>{children}</div>}
     </li>
   );
 }

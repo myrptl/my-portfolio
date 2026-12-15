@@ -2,26 +2,36 @@
 export const copy = Object.freeze({
   skipToContent: "Skip to content",
   navLabel: "Sections",
-  homeLabel: "Mayur Patel, back to top",
+  homeSuffix: ", back to top",
   present: "Present",
   rangeSeparator: " – ",
-  localTime: (time, city) => `${time} in ${city}`,
+  localTime: (time, city) => `${time} ${city}`,
+  opensInNewTab: "(opens in a new tab)",
   theme: {
-    dark: "Dark",
-    light: "Light",
+    dark: "dark",
+    light: "light",
     toDark: "Switch to dark theme",
     toLight: "Switch to light theme",
   },
   intro: {
-    roleAt: "at",
-    aboutLabel: "About",
+    command: "whoami",
+    statusPrefix: ">",
     linksLabel: "Contact links",
+    readoutFile: "status.json",
+    readoutLabel: "Quick facts",
   },
   project: {
-    problem: "Problem",
-    built: "What I built",
-    stack: "Stack",
-    outcome: "Outcome",
+    file: (id) => `~/projects/${id}`,
+    problem: "problem",
+    built: "what_i_built",
+    stack: "stack",
+    outcome: "outcome",
+  },
+  experience: {
+    current: "current",
+  },
+  skills: {
+    file: "skills.yml",
   },
   education: {
     certifications: "Certifications",
@@ -29,14 +39,21 @@ export const copy = Object.freeze({
   contact: {
     lead: "If you have a frontend problem with vague requirements attached, I would like to hear about it.",
     elsewhere: "Elsewhere",
-    resume: "Download my résumé",
+    resume: "Download résumé",
     resumeMeta: "PDF",
+  },
+  terminal: {
+    title: "guest@portfolio: ~",
+    heading: "Or ask the terminal",
+    hint: "Type help and press Enter.",
+    inputLabel: "Terminal command",
+    logLabel: "Terminal output",
+    notFound: (command) =>
+      `command not found: ${command}. Type help for the list.`,
   },
   footer: {
     colophon:
-      "Set in Instrument Serif, Instrument Sans and IBM Plex Mono. Built with React and Vite.",
-    toTop: "Back to top",
+      "Set in JetBrains Mono and Space Grotesk. Built with React and Vite.",
+    toTop: "back to top",
   },
-  opensInNewTab: "(opens in a new tab)",
-  easterEgg: "Steering file loaded. The agent now knows you are nosy.",
 });

@@ -1,9 +1,11 @@
+import resumeUrl from "@/assets/resume.pdf";
 import MetaLabel from "@/components/ui/MetaLabel";
 import Section from "@/components/ui/Section";
 import TextLink from "@/components/ui/TextLink";
-import { SectionId } from "@/constants";
+import { features } from "@/config";
+import { IconName, SectionId } from "@/constants";
 import { activeSocials, copy, profile } from "@/data";
-import resumeUrl from "@/assets/resume.pdf";
+import Terminal from "./Terminal";
 import styles from "./Contact.module.css";
 
 const otherLinks = activeSocials.filter((social) => social.external);
@@ -19,6 +21,7 @@ export default function Contact() {
           href={emailLink.href}
           variant="reveal"
           size="display"
+          icon={emailLink.icon}
           className={styles.email}
         >
           {profile.email}
@@ -28,7 +31,12 @@ export default function Contact() {
       <ul className={styles.list} aria-label={copy.contact.elsewhere}>
         {otherLinks.map((social) => (
           <li key={social.id} className={styles.item}>
-            <TextLink href={social.href} external variant="reveal" arrow>
+            <TextLink
+              href={social.href}
+              external
+              variant="reveal"
+              icon={social.icon}
+            >
               {social.label}
             </TextLink>
           </li>
@@ -38,13 +46,16 @@ export default function Contact() {
             href={resumeUrl}
             download={profile.resumeFileName}
             variant="reveal"
-            arrow
+            icon={IconName.File}
+            trailingIcon={IconName.Download}
           >
             {copy.contact.resume}
           </TextLink>
           <MetaLabel>{copy.contact.resumeMeta}</MetaLabel>
         </li>
       </ul>
+
+      {features.terminal && <Terminal />}
     </Section>
   );
 }

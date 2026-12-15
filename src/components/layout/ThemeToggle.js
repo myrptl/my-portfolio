@@ -1,5 +1,5 @@
-import MetaLabel from "@/components/ui/MetaLabel";
-import { Theme } from "@/constants";
+import Icon from "@/components/ui/Icon";
+import { IconName, Theme } from "@/constants";
 import { copy } from "@/data";
 import { useTheme } from "@/hooks";
 import styles from "./ThemeToggle.module.css";
@@ -15,8 +15,11 @@ export default function ThemeToggle() {
       onClick={toggleTheme}
       aria-label={isDark ? copy.theme.toLight : copy.theme.toDark}
     >
-      <span className={styles.disc} aria-hidden="true" />
-      <MetaLabel>{isDark ? copy.theme.light : copy.theme.dark}</MetaLabel>
+      <Icon
+        name={isDark ? IconName.Sun : IconName.Moon}
+        className={styles.icon}
+      />
+      <span>{isDark ? copy.theme.light : copy.theme.dark}</span>
     </button>
   );
 }

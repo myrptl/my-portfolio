@@ -1,9 +1,9 @@
 import Container from "@/components/ui/Container";
 import MetaLabel from "@/components/ui/MetaLabel";
 import TextLink from "@/components/ui/TextLink";
-import { SectionId, Utility } from "@/constants";
+import { IconName, SectionId } from "@/constants";
 import { copy, profile } from "@/data";
-import { cx, sectionHref } from "@/utils";
+import { sectionHref } from "@/utils";
 import styles from "./Footer.module.css";
 
 const COPYRIGHT = "©";
@@ -13,18 +13,21 @@ export default function Footer() {
 
   return (
     <footer className={styles.footer}>
-      <Container className={Utility.grid}>
+      <Container className={styles.bar}>
+        <MetaLabel as="p">
+          {COPYRIGHT} {year} {profile.name}
+        </MetaLabel>
         <MetaLabel as="p" className={styles.colophon}>
           {copy.footer.colophon}
         </MetaLabel>
-        <div className={cx(styles.end, Utility.meta)}>
-          <p>
-            {COPYRIGHT} {year} {profile.name}
-          </p>
-          <TextLink href={sectionHref(SectionId.Intro)} variant="reveal">
-            {copy.footer.toTop}
-          </TextLink>
-        </div>
+        <TextLink
+          href={sectionHref(SectionId.Intro)}
+          variant="reveal"
+          trailingIcon={IconName.ArrowUp}
+          className={styles.top}
+        >
+          {copy.footer.toTop}
+        </TextLink>
       </Container>
     </footer>
   );

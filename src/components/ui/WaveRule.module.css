@@ -1,0 +1,32 @@
+@import "@/styles/breakpoints.css";
+
+.rule {
+  overflow: hidden;
+}
+
+/* One tile wider than its box, then slid left by one tile: a seamless loop on the compositor. */
+.wave {
+  width: calc(100% + var(--wave-tile-width));
+  height: var(--wave-height);
+  background-color: var(--color-line-strong);
+  mask-image: var(--wave-mask);
+  mask-size: var(--wave-tile-width) var(--wave-height);
+  mask-repeat: repeat-x;
+  transition: var(--transition-colors);
+}
+
+@media (--motion-ok) {
+  .wave {
+    animation: drift var(--duration-wave) linear infinite;
+  }
+}
+
+@keyframes drift {
+  from {
+    transform: translateX(calc(var(--wave-tile-width) * -1));
+  }
+
+  to {
+    transform: none;
+  }
+}

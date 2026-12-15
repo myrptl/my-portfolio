@@ -1,7 +1,7 @@
 import Entry from "@/components/ui/Entry";
 import MetaLabel from "@/components/ui/MetaLabel";
 import Section from "@/components/ui/Section";
-import { SectionId } from "@/constants";
+import { IconName, SectionId } from "@/constants";
 import { certifications, copy, education } from "@/data";
 import styles from "./Education.module.css";
 
@@ -15,7 +15,10 @@ export default function Education() {
             when={item.year}
             dateTime={item.year}
             title={item.degree}
-            subtitle={`${item.institution}, ${item.location}`}
+            facts={[
+              { icon: IconName.Graduation, text: item.institution },
+              { icon: IconName.MapPin, text: item.location },
+            ]}
           />
         ))}
       </ol>
@@ -32,7 +35,7 @@ export default function Education() {
                 when={item.year}
                 dateTime={item.year}
                 title={item.name}
-                subtitle={item.issuer}
+                facts={[{ icon: IconName.Shield, text: item.issuer }]}
               />
             ))}
           </ol>

@@ -1,22 +1,22 @@
+import { features } from "../src/config/features.js";
 import { FONT_PRELOADS } from "../src/constants/fonts.js";
 import {
-  PREFERS_DARK_QUERY,
+  DEFAULT_THEME,
   THEME_ATTRIBUTE,
   THEME_STORAGE_KEY,
+  Theme,
 } from "../src/constants/theme.js";
-import { features } from "../src/config/features.js";
 
 const meta = (attrs) => ({ tag: "meta", attrs, injectTo: "head" });
 const link = (attrs) => ({ tag: "link", attrs, injectTo: "head" });
 
 // Runs before first paint so the page never flashes the wrong theme.
-const themeScript = `(function(){try{var t=localStorage.getItem(${JSON.stringify(
+// With the toggle switched off, the stored choice is ignored and everyone gets DEFAULT_THEME.
+const themeScript = `(function(){var t=${JSON.stringify(DEFAULT_THEME)};try{var s=localStorage.getItem(${JSON.stringify(
   THEME_STORAGE_KEY,
-)});if(t!=="light"&&t!=="dark"){t=matchMedia(${JSON.stringify(
-  PREFERS_DARK_QUERY,
-)}).matches?"dark":"light"}document.documentElement.setAttribute(${JSON.stringify(
+)});if(${features.themeToggle}&&${JSON.stringify(Object.values(Theme))}.indexOf(s)>-1)t=s}catch(e){}document.documentElement.setAttribute(${JSON.stringify(
   THEME_ATTRIBUTE,
-)},t)}catch(e){}})();`;
+)},t)})();`;
 
 function personSchema(site) {
   return JSON.stringify({
@@ -40,16 +40,7 @@ export function sitePlugin(site) {
         meta({ name: "author", content: site.author }),
         link({ rel: "canonical", href: `${site.url}/` }),
         link({ rel: "icon", href: site.faviconPath, type: "image/svg+xml" }),
-        meta({
-          name: "theme-color",
-          content: site.themeColor.light,
-          media: "(prefers-color-scheme: light)",
-        }),
-        meta({
-          name: "theme-color",
-          content: site.themeColor.dark,
-          media: "(prefers-color-scheme: dark)",
-        }),
+        meta({ name: "theme-color", content: site.themeColor }),
         meta({ property: "og:type", content: site.og.type }),
         meta({ property: "og:title", content: site.title }),
         meta({ property: "og:description", content: site.description }),
@@ -86,13 +77,11 @@ export function sitePlugin(site) {
         },
       ];
 
-      if (features.darkMode) {
-        tags.push({
-          tag: "script",
-          children: themeScript,
-          injectTo: "head-prepend",
-        });
-      }
+      tags.push({
+        tag: "script",
+        children: themeScript,
+        injectTo: "head-prepend",
+      });
 
       return {
         html: html.replace("<html>", `<html lang="${site.lang}">`),

@@ -17,11 +17,15 @@ Copy `.env.example` to `.env` and set `VITE_SITE_URL` before deploying. It feeds
 
 ## Where things live
 
-| Change                                | File                                         |
-| ------------------------------------- | -------------------------------------------- |
-| Text, jobs, projects, skills, links   | `src/data/`                                  |
-| Colours, fonts, spacing, grid, motion | `src/styles/tokens.css`                      |
-| Breakpoints                           | `src/styles/breakpoints.css`                 |
-| Feature flags (dark mode, animations) | `src/config/features.js`                     |
-| Site metadata                         | `src/config/site.js`, `src/constants/seo.js` |
-| Résumé PDF                            | `src/assets/resume.pdf`                      |
+| Change                                         | File                                         |
+| ---------------------------------------------- | -------------------------------------------- |
+| Text, jobs, projects, skills, links            | `src/data/`                                  |
+| Colours, fonts, spacing, grid, motion          | `src/styles/tokens.css`                      |
+| Breakpoints                                    | `src/styles/breakpoints.css`                 |
+| Feature flags (theme toggle, motion, terminal) | `src/config/features.js`                     |
+| Default theme (dark)                           | `src/constants/theme.js`                     |
+| Terminal commands                              | `src/data/terminal.js`                       |
+| Icons                                          | `src/components/ui/iconPaths.js`             |
+| Hero wave tuning                               | `WAVE` in `src/constants/animation.js`       |
+| Site metadata                                  | `src/config/site.js`, `src/constants/seo.js` |
+| Résumé PDF                                     | `src/assets/resume.pdf`                      |

@@ -4,8 +4,9 @@
   position: sticky;
   top: 0;
   z-index: var(--z-header);
-  background-color: var(--color-paper);
-  border-bottom: var(--border-hairline);
+  background-color: var(--color-surface);
+  border-bottom: var(--border-strong);
+  font-size: var(--text-sm);
   transition: var(--transition-colors);
 }
 
@@ -13,22 +14,24 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   grid-template-areas:
-    "brand toggle"
+    "brand tools"
     "nav nav";
   align-items: center;
   gap: var(--space-2) var(--space-4);
-  padding-block: var(--space-3);
+  padding-block: var(--space-2);
 }
 
 .brand {
   grid-area: brand;
-  font-family: var(--font-display);
-  font-size: var(--text-lg);
-  line-height: var(--leading-tight);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-ink);
+  white-space: nowrap;
 }
 
-.toggle {
-  grid-area: toggle;
+.accent {
+  color: var(--color-accent);
 }
 
 .nav {
@@ -39,53 +42,68 @@
 
 .list {
   display: flex;
-  gap: var(--space-5);
+  gap: var(--space-1);
 }
 
+/* Each item looks like a tmux window tab: "01 work". The active one is inverted. */
 .link {
   display: inline-flex;
   gap: var(--space-2);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-sm);
+  color: var(--color-muted);
   white-space: nowrap;
-  padding-block: var(--space-1);
-  color: var(--color-ink-muted);
   transition: var(--transition-colors);
 }
 
-.link:hover,
-.active {
+.link:hover {
   color: var(--color-ink);
+  background-color: var(--color-accent-soft);
 }
 
 .number {
-  transition: var(--transition-colors);
+  color: var(--color-accent);
+}
+
+.active,
+.active:hover {
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
 }
 
 .active .number {
-  color: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+.tools {
+  grid-area: tools;
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+}
+
+.clock {
+  display: none;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-muted);
+  white-space: nowrap;
+}
+
+@media (--bp-md) {
+  .clock {
+    display: inline-flex;
+  }
 }
 
 @media (--bp-lg) {
   .bar {
-    grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
-    grid-template-areas: none;
-    column-gap: var(--grid-gap);
-  }
-
-  .brand {
-    grid-area: auto;
-    grid-column: var(--grid-brand);
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas: "brand nav tools";
+    column-gap: var(--space-6);
   }
 
   .nav {
-    grid-area: auto;
-    grid-column: var(--grid-nav);
-    grid-row: 1;
-  }
-
-  .toggle {
-    grid-area: auto;
-    grid-column: var(--grid-toggle);
-    grid-row: 1;
-    justify-self: end;
+    justify-self: center;
   }
 }
